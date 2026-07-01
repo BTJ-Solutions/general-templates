@@ -1,0 +1,32 @@
+{
+  "name": "template-galerij",
+  "version": "1.0.0",
+  "description": "154 kant-en-klare, dependency-vrije website-templates met een doorzoekbare galerij.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Jonathan Teunissen",
+  "scripts": {
+    "gallery": "node _kit/gallery.mjs",
+    "build": "node _kit/build.mjs all",
+    "readmes": "node _kit/readmes.mjs",
+    "pack": "node _kit/pack.mjs",
+    "seo": "node _kit/seo.mjs",
+    "verify": "node _kit/verify.mjs",
+    "html": "node _kit/html.mjs",
+    "links": "node _kit/links.mjs",
+    "a11y": "node _kit/a11y.mjs",
+    "check": "node _kit/verify.mjs && node _kit/html.mjs && node _kit/links.mjs && node _kit/a11y.mjs --strict",
+    "themecheck": "node _kit/theme-check.mjs",
+    "a11y:audit": "node _kit/a11y-check.mjs",
+    "lighthouse": "node _kit/lighthouse-check.mjs",
+    "quality": "node _kit/theme-check.mjs && node _kit/a11y-check.mjs && node _kit/lighthouse-check.mjs",
+    "dist": "node _kit/build.mjs all && node _kit/gallery.mjs && node _kit/readmes.mjs && node _kit/pack.mjs && node _kit/seo.mjs && npm run check"
+  },
+  "devDependencies": {
+    "@shopify/theme-check-node": "^3.26.1",
+    "axe-core": "^4.10.2",
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.2.1"
+  }
+}

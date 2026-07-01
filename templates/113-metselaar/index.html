@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arends Metsel- en Timmerwerk — Zevenaar</title>
+<meta name="description" content="Arends Metsel- en Timmerwerk uit Zevenaar. Renovatie, verbouwing, tegelwerk, dakkapellen, kozijnen en aanbouwen voor particulier en bedrijf.">
+<meta name="theme-color" content="#b91c1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ARENDS — metsel- & timmerwerk · rood x wit x beton
+   ============================================================ */
+:root{
+  --rood:#b91c1c;
+  --rood-donker:#7f1d1d;
+  --rood-licht:#fef2f2;
+  --wit:#ffffff;
+  --papier:#f8f6f2;
+  --inkt:#1c1917;
+  --beton:#57534e;
+  --beton-licht:#a8a29e;
+  --lichtgrijs:#e7e5e4;
+  --lijn:rgba(28,25,23,.12);
+  --disp:"Barlow Condensed",system-ui,sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+  --maxw:1180px;
+  --gutter:clamp(1rem,4vw,3rem);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--wit);color:var(--inkt);font-family:var(--body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--rood);color:#fff}
+:focus-visible{outline:2px solid var(--rood);outline-offset:3px}
+.skip{position:fixed;top:-100px;left:1rem;z-index:200;background:var(--rood);color:#fff;padding:.6rem 1.1rem;font-weight:600;transition:top .25s}
+.skip:focus{top:1rem}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.streep{height:5px;background:var(--rood)}
+
+/* ===== UTILITY BAR ===== */
+.util{background:var(--inkt);color:rgba(255,255,255,.75)}
+.util .wrap{display:flex;align-items:center;justify-content:space-between;min-height:36px;font-family:var(--mono);font-size:.68rem;padding-block:.3rem;flex-wrap:wrap;gap:.5rem}
+.util strong{color:#fff}
+.util a:hover{color:#fff}
+.util .tel{color:#fca5a5;font-weight:700}
+.util .tel:hover{color:#fff}
+
+/* ===== NAV ===== */
+.nav{position:sticky;top:0;z-index:50;background:var(--wit);border-bottom:3px solid var(--rood);box-shadow:0 1px 0 var(--lijn)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-blok{width:36px;height:36px;background:var(--rood);display:grid;place-items:center;flex:none}
+.logo-blok svg{width:20px;height:20px}
+.logo-naam{font-family:var(--disp);font-weight:900;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+.logo-naam small{display:block;font-family:var(--mono);font-size:.55rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--beton);margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:.2rem}
+.nav-links a{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--beton);padding:.45rem .7rem;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{color:var(--inkt);border-bottom-color:var(--rood)}
+.nav-cta{background:var(--rood);color:#fff;font-family:var(--disp);font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em;padding:.55rem 1.2rem;transition:background .2s;border-bottom:none!important}
+.nav-cta:hover{background:var(--rood-donker);color:#fff!important}
+.burger{display:none;width:40px;height:40px;border:2px solid var(--lijn);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;background:none}
+.burger span{display:block;width:20px;height:2px;background:var(--inkt);transition:transform .3s var(--ease),opacity .2s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:840px){.nav-links{display:none}.burger{display:flex}}
+.mob-menu{
+  display:none;flex-direction:column;
+  position:fixed;inset:0;top:103px;z-index:40;
+  background:var(--wit);border-top:1px solid var(--lijn);
+  padding:2rem var(--gutter);gap:.5rem;
+  transform:translateY(-110%);opacity:0;
+  transition:transform .45s var(--ease),opacity .35s;
+}
+.mob-menu.open{transform:translateY(0);opacity:1}
+@media(max-width:840px){.mob-menu{display:flex}}
+.mob-menu a{font-family:var(--disp);font-weight:800;font-size:2rem;text-transform:uppercase;padding:.6rem 0;border-bottom:1px solid var(--lijn)}
+.mob-menu a:last-child{margin-top:.5rem;background:var(--rood);color:#fff;text-align:center;border:none;padding:.8rem}
+
+/* ===== HERO ===== */
+.hero{background:var(--wit);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:clamp(460px,60vh,640px)}
+@media(max-width:840px){.hero .wrap{grid-template-columns:1fr;min-height:auto}}
+.hero-tekst{display:flex;flex-direction:column;justify-content:center;padding-block:clamp(2.5rem,5vw,4rem);padding-right:clamp(1rem,3vw,3rem)}
+.hero-label{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--rood);display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+.hero-label::before{content:"";width:28px;height:2px;background:var(--rood);flex:none}
+.hero h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(3.2rem,8vw,6rem);line-height:.9;letter-spacing:-.01em;color:var(--inkt)}
+.hero h1 em{font-style:normal;color:var(--rood);display:block}
+.hero-sub{font-size:1.05rem;color:var(--beton);max-width:42ch;margin-top:1.4rem;line-height:1.65}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn-rood{display:inline-flex;align-items:center;gap:.6rem;background:var(--rood);color:#fff;font-family:var(--disp);font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;padding:.8rem 1.6rem;transition:background .2s,transform .2s}
+.btn-rood:hover{background:var(--rood-donker);transform:translateY(-2px)}
+.btn-rood svg{flex:none}
+.btn-wit{display:inline-flex;align-items:center;gap:.6rem;background:transparent;color:var(--inkt);font-family:var(--disp);font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;padding:.8rem 1.6rem;border:2px solid var(--lijn);transition:border-color .2s,color .2s}
+.btn-wit:hover{border-color:var(--rood);color:var(--rood)}
+.hero-stats{display:flex;gap:clamp(1.4rem,3vw,2.4rem);margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid var(--lichtgrijs)}
+.stat-num{font-family:var(--disp);font-weight:900;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--rood);line-height:1}
+.stat-lbl{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;color:var(--beton);margin-top:4px}
+.hero-foto{position:relative;overflow:hidden}
+@media(max-width:840px){.hero-foto{height:280px}}
+.hero-foto img{width:100%;height:100%;object-fit:cover}
+.hero-foto::before{content:"";position:absolute;top:0;left:0;bottom:0;width:6px;background:var(--rood);z-index:1}
+.hero-badge{position:absolute;bottom:20px;left:26px;z-index:2;background:var(--rood);color:#fff;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;padding:.45rem .8rem}
+
+/* ===== SECTIES ===== */
+.sec{padding-block:clamp(3rem,7vw,5.5rem)}
+.sec-bg{background:var(--papier)}
+.sec-kop{margin-bottom:clamp(1.8rem,4vw,3rem)}
+.sec-label{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.2em;color:var(--rood);display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.sec-label::before{content:"";width:24px;height:2px;background:var(--rood);flex:none}
+.sec-titel{font-family:var(--disp);font-weight:900;font-size:clamp(2rem,5vw,3.4rem);text-transform:uppercase;line-height:.95;color:var(--inkt)}
+.sec-intro{color:var(--beton);max-width:54ch;margin-top:.9rem;font-size:1rem}
+
+/* ===== DIENSTEN ===== */
+.diensten-rij{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--lijn);border:1px solid var(--lijn)}
+@media(max-width:860px){.diensten-rij{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.diensten-rij{grid-template-columns:1fr}}
+.dienst-item{background:var(--wit);padding:clamp(1.4rem,3vw,2rem);position:relative;transition:background .2s}
+.dienst-item:hover{background:var(--rood-licht)}
+.dienst-item::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rood);transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease)}
+.dienst-item:hover::after{transform:scaleY(1)}
+.dienst-nr{font-family:var(--mono);font-size:.68rem;color:var(--rood);letter-spacing:.14em;margin-bottom:.8rem;font-weight:700}
+.dienst-naam{font-family:var(--disp);font-weight:800;font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:.5rem}
+.dienst-tekst{font-size:.9rem;color:var(--beton);line-height:1.55}
+.dienst-pijl{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--rood)}
+
+/* ===== PROJECTEN ===== */
+.zig{display:flex;flex-direction:column;gap:1px;background:var(--lijn)}
+.zz{display:grid;grid-template-columns:1fr 1fr;background:var(--wit)}
+@media(max-width:760px){.zz{grid-template-columns:1fr}}
+.zz .pic{position:relative;overflow:hidden;min-height:280px}
+.zz .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.zz:hover .pic img{transform:scale(1.04)}
+.zz .pic .num{position:absolute;top:0;left:0;font-family:var(--disp);font-weight:900;font-size:1.1rem;background:var(--rood);color:#fff;padding:.3rem .85rem;letter-spacing:.06em}
+.zz .txt{padding:clamp(1.8rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center}
+.zz .meta{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--rood);margin-bottom:.6rem}
+.zz h3{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1;margin-bottom:.7rem}
+.zz p{font-size:.95rem;color:var(--beton);max-width:42ch}
+.zz:nth-child(even) .pic{order:2}
+.zz:nth-child(even) .txt{order:1}
+@media(max-width:760px){.zz:nth-child(even) .pic,.zz:nth-child(even) .txt{order:0}}
+
+/* ===== WERKWIJZE ===== */
+.aanpak-rij{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:clamp(1.8rem,4vw,2.8rem)}
+@media(max-width:840px){.aanpak-rij{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.aanpak-rij{grid-template-columns:1fr}}
+.stap{border-top:3px solid var(--rood);padding:1.3rem 0 0}
+.stap-nr{font-family:var(--disp);font-weight:900;font-size:2.8rem;color:var(--lichtgrijs);line-height:1;margin-bottom:.6rem}
+.stap h3{font-family:var(--disp);font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem}
+.stap p{font-size:.88rem;color:var(--beton)}
+
+/* ===== OVER ===== */
+.over-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+@media(max-width:840px){.over-grid{grid-template-columns:1fr}}
+.over-foto{position:relative}
+.over-foto img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.over-foto::before{content:"";position:absolute;inset:-8px 0 0 -8px;border:3px solid var(--rood);z-index:-1}
+.over-tekst p{color:var(--beton);margin-bottom:1rem}
+.over-tekst p strong{color:var(--inkt)}
+.over-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.over-tag{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;color:var(--beton);border:1px solid var(--lijn);padding:.45rem .85rem}
+
+/* ===== REVIEWS ===== */
+.review-rij{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:900px){.review-rij{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.review-rij{grid-template-columns:1fr}}
+.review{background:var(--wit);border:1px solid var(--lijn);border-top:3px solid var(--rood);padding:1.6rem}
+.sterren{display:flex;gap:3px;margin-bottom:.9rem}
+.sterren svg{width:15px;height:15px;fill:var(--rood)}
+.review blockquote{font-size:.93rem;color:var(--inkt);line-height:1.65;font-style:italic}
+.review .klant{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--lijn)}
+.review .klant strong{font-family:var(--disp);font-weight:800;font-size:.95rem;text-transform:uppercase}
+.review .klant span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--beton-licht);margin-top:2px}
+
+/* ===== CONTACT ===== */
+.contact-blok{background:var(--rood);color:#fff}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+@media(max-width:840px){.contact-grid{grid-template-columns:1fr}}
+.contact-blok .sec-label::before{background:#fff;opacity:.5}
+.contact-blok .sec-label{color:rgba(255,255,255,.75)}
+.contact-blok .sec-titel{color:#fff}
+.contact-blok .sec-intro{color:rgba(255,255,255,.8)}
+.ci{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.18);transition:padding-left .3s var(--ease)}
+.ci:hover{padding-left:.5rem}
+.ci svg{width:18px;height:18px;flex:none;opacity:.7}
+.ci-lbl{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;opacity:.65;display:block;margin-bottom:2px}
+.ci-val{font-weight:600;font-size:.95rem}
+.ci a:hover{text-decoration:underline}
+.vrije-note{margin-top:1.4rem;background:rgba(0,0,0,.2);padding:1rem 1.1rem;font-size:.88rem;color:rgba(255,255,255,.85);line-height:1.55}
+.vrije-note strong{color:#fff;display:block;font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.35rem}
+.form-wrap{background:rgba(0,0,0,.18);padding:clamp(1.4rem,3vw,2.2rem)}
+.fld{margin-bottom:1rem}
+.fld-rij{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:520px){.fld-rij{grid-template-columns:1fr}}
+.fld label{display:block;font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.7);margin-bottom:.4rem}
+.fld input,.fld select,.fld textarea{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;padding:.7rem .9rem;font-size:.95rem;transition:border-color .2s,background .2s}
+.fld input::placeholder,.fld textarea::placeholder{color:rgba(255,255,255,.4)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.15)}
+.fld select option{background:var(--rood-donker);color:#fff}
+.fld select{-webkit-appearance:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,.6)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.fld textarea{resize:vertical;min-height:110px}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#fca5a5}
+.fld .err{display:none;font-size:.76rem;color:#fca5a5;margin-top:.3rem}
+.fld.bad .err{display:block}
+.form-voet{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+.form-voet small{font-size:.78rem;color:rgba(255,255,255,.6)}
+.btn-wit-solide{display:inline-flex;align-items:center;gap:.6rem;background:#fff;color:var(--rood);font-family:var(--disp);font-weight:800;font-size:.92rem;text-transform:uppercase;letter-spacing:.06em;padding:.75rem 1.5rem;transition:background .2s,transform .2s;cursor:pointer;border:none}
+.btn-wit-solide:hover{background:var(--papier);transform:translateY(-1px)}
+.form-ok{display:none;align-items:center;gap:.8rem;font-family:var(--disp);font-weight:800;font-size:1.2rem;text-transform:uppercase;color:#fff;margin-top:.8rem}
+.form-ok svg{width:32px;height:32px;flex:none}
+.form-sent .form-ok{display:flex}
+.form-sent .fld,.form-sent .fld-rij,.form-sent .form-voet{display:none}
+
+/* ===== FOOTER ===== */
+.voet{background:var(--inkt);color:rgba(255,255,255,.6);padding:2rem 0}
+.voet .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.voet .naam{font-family:var(--disp);font-weight:900;font-size:1.05rem;text-transform:uppercase;color:#fff}
+.voet-meta{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.1em}
+
+/* REVEAL */
+[data-r]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-r].zichtbaar{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){[data-r]{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Direct naar inhoud</a>
+
+<div class="util">
+  <div class="wrap">
+    <span><strong>Arends</strong> Metsel- &amp; Timmerwerk &middot; Zevenaar</span>
+    <div style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">
+      <span>Ma&ndash;vr 07:00&ndash;17:00</span>
+      <a class="tel" href="tel:+31611228811">06 &mdash; 11 22 88 11</a>
+    </div>
+  </div>
+</div>
+<div class="streep"></div>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo-wrap" href="#top" aria-label="Arends Metsel- en Timmerwerk">
+      <div class="logo-blok" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="8" width="20" height="5" rx=".5"/>
+          <rect x="2" y="15" width="9" height="4" rx=".5"/>
+          <rect x="13" y="15" width="9" height="4" rx=".5"/>
+          <path d="M7 8V6M12 8V6M17 8V6"/>
+        </svg>
+      </div>
+      <div class="logo-naam">ARENDS<small>metsel- &amp; timmerwerk</small></div>
+    </a>
+    <nav class="nav-links" aria-label="Hoofdmenu">
+      <a href="#diensten">Diensten</a>
+      <a href="#projecten">Projecten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#over">Over</a>
+      <a href="#contact" class="nav-cta">Offerte aanvragen</a>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mobMenu" aria-label="Menu openen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mob-menu" id="mobMenu" role="dialog" aria-label="Mobiel menu">
+  <a href="#diensten">Diensten</a>
+  <a href="#projecten">Projecten</a>
+  <a href="#werkwijze">Werkwijze</a>
+  <a href="#over">Over</a>
+  <a href="#contact">Offerte aanvragen</a>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-label="Introductie">
+  <div class="wrap">
+    <div class="hero-tekst">
+      <p class="hero-label">Zevenaar &amp; omgeving &mdash; particulier &amp; bedrijf</p>
+      <h1>
+        Metsel- en<br>
+        timmerwerk<br>
+        <em>dat blijft.</em>
+      </h1>
+      <p class="hero-sub">Van kozijnrenovatie en dakkapellen tot tegelwerken en aanbouwen &mdash; vakmanschap voor elk project, groot of klein.</p>
+      <div class="hero-ctas">
+        <a class="btn-rood" href="#contact">
+          Offerte aanvragen
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn-wit" href="#projecten">Bekijk projecten</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">20+</div>
+          <div class="stat-lbl">Jaar ervaring</div>
+        </div>
+        <div>
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">Vakgebieden</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-lbl">Kwaliteitsfocus</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80" alt="Vakman aan het werk" loading="eager" width="900" height="700">
+      <span class="hero-badge">Zevenaar &middot; Gelderland</span>
+    </div>
+  </div>
+</section>
+<div class="streep"></div>
+
+<!-- DIENSTEN -->
+<section class="sec sec-bg" id="diensten" aria-labelledby="diensten-titel">
+  <div class="wrap">
+    <div class="sec-kop" data-r>
+      <p class="sec-label">Diensten</p>
+      <h2 class="sec-titel" id="diensten-titel">Alles in en<br>om het huis.</h2>
+      <p class="sec-intro">Van een klein karweitje tot een volledige verbouwing &mdash; ik pak het aan, van begin tot einde.</p>
+    </div>
+    <div class="diensten-rij">
+      <a class="dienst-item" href="#contact" data-r style="--d:.05s">
+        <div class="dienst-nr">01</div>
+        <div class="dienst-naam">Metselwerk</div>
+        <p class="dienst-tekst">Nieuwbouw, renovatie, gevelreparatie &mdash; strak in het verband en duurzaam afgewerkt.</p>
+        <span class="dienst-pijl">Meer info &rarr;</span>
+      </a>
+      <a class="dienst-item" href="#contact" data-r style="--d:.1s">
+        <div class="dienst-nr">02</div>
+        <div class="dienst-naam">Timmerwerk</div>
+        <p class="dienst-tekst">Kozijnen, deuren, trappen, vloeren en maatwerk &mdash; voor binnen en buiten.</p>
+        <span class="dienst-pijl">Meer info &rarr;</span>
+      </a>
+      <a class="dienst-item" href="#contact" data-r style="--d:.15s">
+        <div class="dienst-nr">03</div>
+        <div class="dienst-naam">Dakkapellen &amp; kozijnen</div>
+        <p class="dienst-tekst">Plaatsen en vernieuwen van dakkapellen en kozijnen &mdash; energiezuiniger en strakker.</p>
+        <span class="dienst-pijl">Meer info &rarr;</span>
+      </a>
+      <a class="dienst-item" href="#contact" data-r style="--d:.2s">
+        <div class="dienst-nr">04</div>
+        <div class="dienst-naam">Tegelwerken</div>
+        <p class="dienst-tekst">Badkamer, keuken, vloer of terras &mdash; haaks gelegd en strak gevoegd.</p>
+        <span class="dienst-pijl">Meer info &rarr;</span>
+      </a>
+      <a class="dienst-item" href="#contact" data-r style="--d:.25s">
+        <div class="dienst-nr">05</div>
+        <div class="dienst-naam">Aanbouwen &amp; verbouwingen</div>
+        <p class="dienst-tekst">Van uitbouw en opbouw tot complete interne verbouwing.</p>
+        <span class="dienst-pijl">Meer info &rarr;</span>
+      </a>
+      <a class="dienst-item" href="#contact" data-r style="--d:.3s">
+        <div class="dienst-nr">06</div>
+        <div class="dienst-naam">Keukens plaatsen</div>
+        <p class="dienst-tekst">Complete keukenplaatsing inclusief metselwerk, tegelwerk en afbouw.</p>
+        <span class="dienst-pijl">Meer info &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+<div class="streep"></div>
+
+<!-- PROJECTEN -->
+<section class="sec" id="projecten" aria-labelledby="projecten-titel">
+  <div class="wrap">
+    <div class="sec-kop" data-r>
+      <p class="sec-label">Projecten</p>
+      <h2 class="sec-titel" id="projecten-titel">Recent werk.</h2>
+      <p class="sec-intro">Een selectie van opgeleverd werk in en rond Zevenaar.</p>
+    </div>
+  </div>
+  <div style="margin-top:clamp(1.4rem,3vw,2.4rem)">
+    <div class="zig">
+      <article class="zz" data-r>
+        <div class="pic">
+          <span class="num">01</span>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Verbouwde badkamer" loading="lazy">
+        </div>
+        <div class="txt">
+          <div class="meta">Zevenaar &middot; 2025 &middot; Tegelwerk</div>
+          <h3>Badkamerrenovatie</h3>
+          <p>Complete badkamerrenovatie inclusief tegelwerk en nieuw douche-element. Afgeleverd binnen de afgesproken termijn.</p>
+        </div>
+      </article>
+      <article class="zz" data-r>
+        <div class="pic">
+          <span class="num">02</span>
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Aanbouw in uitvoering" loading="lazy">
+        </div>
+        <div class="txt">
+          <div class="meta">Didam &middot; 2025 &middot; Aanbouw</div>
+          <h3>Woonkamer uitbouw</h3>
+          <p>Uitbouw van acht meter aan de tuinzijde, inclusief metselwerk, timmerwerk en vloer. Wind- en waterdicht opgeleverd.</p>
+        </div>
+      </article>
+      <article class="zz" data-r>
+        <div class="pic">
+          <span class="num">03</span>
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="Geplaatste dakkapel" loading="lazy">
+        </div>
+        <div class="txt">
+          <div class="meta">Zevenaar &middot; 2024 &middot; Dakkapel</div>
+          <h3>Dakkapel plaatsing</h3>
+          <p>Dakkapel volledig geplaatst en afgewerkt inclusief kozijn en buitenbekleding.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="streep"></div>
+
+<!-- WERKWIJZE -->
+<section class="sec sec-bg" id="werkwijze" aria-labelledby="werkwijze-titel">
+  <div class="wrap">
+    <div class="sec-kop" data-r>
+      <p class="sec-label">Werkwijze</p>
+      <h2 class="sec-titel" id="werkwijze-titel">Duidelijk van<br>begin tot einde.</h2>
+    </div>
+    <div class="aanpak-rij">
+      <div class="stap" data-r style="--d:.05s">
+        <div class="stap-nr">01</div>
+        <h3>Contact</h3>
+        <p>Neem vrijblijvend contact op via telefoon, e-mail of het formulier. Ik reageer altijd snel.</p>
+      </div>
+      <div class="stap" data-r style="--d:.12s">
+        <div class="stap-nr">02</div>
+        <h3>Afspraak</h3>
+        <p>We bekijken de klus samen op locatie. U krijgt direct eerlijk advies over de beste aanpak.</p>
+      </div>
+      <div class="stap" data-r style="--d:.19s">
+        <div class="stap-nr">03</div>
+        <h3>Offerte</h3>
+        <p>U ontvangt een heldere, vrijblijvende offerte. Vaste prijs, geen verborgen kosten.</p>
+      </div>
+      <div class="stap" data-r style="--d:.26s">
+        <div class="stap-nr">04</div>
+        <h3>Oplevering</h3>
+        <p>Vakkundig uitgevoerd en netjes opgeleverd. Pas als u tevreden bent, is de klus klaar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="streep"></div>
+
+<!-- OVER -->
+<section class="sec" id="over" aria-labelledby="over-titel">
+  <div class="wrap over-grid">
+    <div class="over-foto" data-r>
+      <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" alt="M. Arends, vakman" loading="lazy">
+    </div>
+    <div class="over-tekst" data-r style="--d:.1s">
+      <p class="sec-label">Over</p>
+      <h2 class="sec-titel" id="over-titel">Vakman in<br>hart en nieren.</h2>
+      <p>Vanuit <strong>Zevenaar</strong> werk ik al jarenlang voor particulieren en bedrijven in de regio. Of het nu gaat om een klein karweitje of een grote verbouwing &mdash; ik zet me elke keer volledig in.</p>
+      <p><strong>Kwaliteit staat altijd voorop.</strong> Jarenlange ervaring met zowel grote als kleine projecten. Deskundig advies, eerlijke prijzen en nette oplevering.</p>
+      <div class="over-tags">
+        <span class="over-tag">Particulier &amp; bedrijf</span>
+        <span class="over-tag">Groot &amp; klein</span>
+        <span class="over-tag">Eerlijk &amp; vakkundig</span>
+        <span class="over-tag">Zevenaar e.o.</span>
+      </div>
+      <div style="margin-top:1.6rem">
+        <a class="btn-rood" href="#contact">
+          Vrijblijvend contact
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="streep"></div>
+
+<!-- REVIEWS -->
+<section class="sec sec-bg" aria-labelledby="reviews-titel">
+  <div class="wrap">
+    <div class="sec-kop" data-r>
+      <p class="sec-label">Ervaringen</p>
+      <h2 class="sec-titel" id="reviews-titel">Wat klanten zeggen.</h2>
+    </div>
+    <div class="review-rij">
+      <article class="review" data-r style="--d:.05s">
+        <div class="sterren" aria-label="5 van 5 sterren">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote>"Arends heeft onze badkamer compleet gerenoveerd. Netjes, op tijd en het resultaat is prachtig. Echt een vakman."</blockquote>
+        <div class="klant"><strong>Familie De Groot</strong><span>Badkamerrenovatie &mdash; Zevenaar</span></div>
+      </article>
+      <article class="review" data-r style="--d:.12s">
+        <div class="sterren" aria-label="5 van 5 sterren">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote>"Duidelijke offerte, geen gedoe en de kozijnen zijn in een dag vervangen. De gevel ziet er weer als nieuw uit."</blockquote>
+        <div class="klant"><strong>R. van Dijk</strong><span>Kozijnrenovatie &mdash; Didam</span></div>
+      </article>
+      <article class="review" data-r style="--d:.19s">
+        <div class="sterren" aria-label="5 van 5 sterren">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote>"De aanbouw is precies geworden zoals besproken. Arends denkt mee, werkt nauwkeurig en levert op wanneer hij zegt."</blockquote>
+        <div class="klant"><strong>H. Willems</strong><span>Aanbouw &mdash; Zevenaar</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="streep"></div>
+
+<!-- CONTACT -->
+<section class="sec contact-blok" id="contact" aria-labelledby="contact-titel">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div data-r>
+        <p class="sec-label">Contact</p>
+        <h2 class="sec-titel" id="contact-titel">Vertel uw plannen.</h2>
+        <p class="sec-intro">Vrijblijvend advies of direct een offerte? Ik hoor het graag.</p>
+        <div style="margin-top:1.8rem">
+          <a class="ci" href="tel:+31611228811">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span><span class="ci-lbl">Telefoon</span><span class="ci-val">06 &mdash; 11 22 88 11</span></span>
+          </a>
+          <a class="ci" href="mailto:info@arendszevenaar.nl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg>
+            <span><span class="ci-lbl">E-mail</span><span class="ci-val">info@arendszevenaar.nl</span></span>
+          </a>
+          <div class="ci">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span><span class="ci-lbl">Adres</span><span class="ci-val">Woonpad 7, 6905 VE Zevenaar</span></span>
+          </div>
+        </div>
+        <div class="vrije-note">
+          <strong>Vrijblijvend advies</strong>
+          Weet u nog niet precies wat u wilt? Ik kom graag langs voor een kennismaking en geef u eerlijk advies over de beste aanpak.
+        </div>
+      </div>
+
+      <form class="form-wrap" id="form" novalidate data-r style="--d:.12s">
+        <div class="fld-rij">
+          <div class="fld">
+            <label for="f-naam">Naam</label>
+            <input id="f-naam" type="text" autocomplete="name" required placeholder="Uw naam">
+            <span class="err">Vul uw naam in.</span>
+          </div>
+          <div class="fld">
+            <label for="f-tel">Telefoon</label>
+            <input id="f-tel" type="tel" autocomplete="tel" required placeholder="06 00 00 00 00">
+            <span class="err">Vul een telefoonnummer in.</span>
+          </div>
+        </div>
+        <div class="fld-rij">
+          <div class="fld">
+            <label for="f-email">E-mailadres</label>
+            <input id="f-email" type="email" autocomplete="email" required placeholder="uw@email.nl">
+            <span class="err">Vul een geldig e-mailadres in.</span>
+          </div>
+          <div class="fld">
+            <label for="f-type">Type werkzaamheid</label>
+            <select id="f-type" required>
+              <option value="">Maak een keuze</option>
+              <option>Metselwerk</option>
+              <option>Timmerwerk</option>
+              <option>Dakkapel plaatsen</option>
+              <option>Kozijnrenovatie</option>
+              <option>Tegelwerken</option>
+              <option>Keuken plaatsen</option>
+              <option>Aanbouw / verbouwing</option>
+              <option>Regulier onderhoud</option>
+              <option>Iets anders</option>
+            </select>
+            <span class="err">Kies het type werkzaamheid.</span>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="f-msg">Omschrijving</label>
+          <textarea id="f-msg" required placeholder="Omschrijf kort wat u wilt laten uitvoeren"></textarea>
+          <span class="err">Vertel kort wat u wilt laten doen.</span>
+        </div>
+        <div class="form-voet">
+          <button class="btn-wit-solide" type="submit">
+            Verstuur aanvraag
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+          </button>
+          <small>Vrijblijvend &mdash; ik reageer snel.</small>
+        </div>
+        <div class="form-ok" role="status" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+          Aanvraag ontvangen!
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="streep"></div>
+<footer class="voet">
+  <div class="wrap">
+    <div>
+      <div class="naam">M. Arends Metsel- en Timmerwerk</div>
+      <div style="font-size:.8rem;margin-top:.3rem">Woonpad 7 &middot; 6905 VE Zevenaar &middot; <a href="tel:+31611228811" style="color:#fca5a5">06 &mdash; 11 22 88 11</a></div>
+    </div>
+    <span class="voet-meta">&copy; 2026 Arends Zevenaar</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var burger=document.getElementById('burger'),mob=document.getElementById('mobMenu');
+  if(burger){
+    burger.addEventListener('click',function(){
+      var open=mob.classList.toggle('open');
+      burger.classList.toggle('open',open);
+      burger.setAttribute('aria-expanded',open);
+    });
+    mob.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){mob.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false')});
+    });
+  }
+  var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+  if(!reduced&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){
+        var d=parseFloat(e.target.style.getPropertyValue('--d')||0)*1000;
+        setTimeout(function(){e.target.classList.add('zichtbaar')},d);
+        io.unobserve(e.target);
+      }
+    })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)});
+  } else {
+    document.querySelectorAll('[data-r]').forEach(function(el){el.classList.add('zichtbaar')});
+  }
+  var form=document.getElementById('form');
+  if(form){
+    function vld(inp){
+      var v=(inp.value||'').trim(),ok;
+      if(inp.type==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      else if(inp.tagName==='SELECT')ok=v!=='';
+      else ok=v.length>0;
+      inp.closest('.fld').classList.toggle('bad',!ok);
+      return ok;
+    }
+    form.querySelectorAll('input[required],select[required],textarea[required]').forEach(function(inp){
+      inp.addEventListener('blur',function(){vld(inp)});
+      inp.addEventListener('input',function(){if(inp.closest('.fld').classList.contains('bad'))vld(inp)});
+    });
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var ins=[].slice.call(form.querySelectorAll('input[required],select[required],textarea[required]'));
+      var ok=true,first=null;
+      ins.forEach(function(i){if(!vld(i)){ok=false;if(!first)first=i}});
+      if(!ok){first.focus();return}
+      form.classList.add('form-sent');
+    });
+  }
+})();
+</script>
+</body>
+</html>

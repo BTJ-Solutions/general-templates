@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="nl" class="js no-anim">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bron — 154 kant-en-klare websites</title>
+<meta name="description" content="Een verzameling van 154 complete, responsive website-templates: van basis tot premium en flagship, plus een rij signature-designs met live canvas-interactie en een aanpasbare starter. Filter, zoek en bekijk ze allemaal.">
+<meta name="theme-color" content="#0a0a12">
+<link rel="canonical" href="https://template-rh4.pages.dev/">
+<meta property="og:url" content="https://template-rh4.pages.dev/">
+<meta property="og:site_name" content="Bron">
+<meta property="og:title" content="Bron — 154 kant-en-klare websites">
+<meta property="og:description" content="154 complete, responsive templates — pure HTML/CSS/JS, geen build-tools. Filter, zoek en open ze direct.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="previews/19-studio.jpg">
+<meta property="og:image:alt" content="Voorbeeld uit de Bron: flagship Studio Kaap.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bron — 154 kant-en-klare websites">
+<meta name="twitter:description" content="154 complete, responsive templates — pure HTML/CSS/JS, geen build-tools.">
+<meta name="twitter:image" content="previews/19-studio.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"></noscript>
+<script>
+  (function () {
+    var h = document.documentElement; h.classList.remove('no-js');
+    try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.remove('no-anim'); h.classList.add('anim-ok'); } } catch (e) {}
+  })();
+</script>
+<style>
+/* ============================================================
+   TEMPLATE GALERIJ — overzichtspagina
+   handgemaakt · alles inline · geen dependencies
+   ============================================================ */
+:root{
+  --bg:#0a0a12;
+  --bg-2:#10101c;
+  --surface:#14141f;
+  --surface-2:#191926;
+  --text:#f3f3f8;
+  --muted:rgba(243,243,248,.62);
+  --faint:rgba(243,243,248,.62);
+  --line:rgba(243,243,248,.10);
+  --line-strong:rgba(243,243,248,.20);
+  /* speelse accent-spectrum */
+  --pink:#ff5d8f; --violet:#a06bff; --blue:#5b8cff; --teal:#38e0c8; --gold:#f5b13d; --coral:#ff6a4d;
+  --accent:var(--violet);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-hard:cubic-bezier(.7,0,.2,1);
+  --f-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --f-mono:"Space Mono",ui-monospace,monospace;
+  --header-h:66px;
+  --gutter:clamp(1.1rem,4vw,4rem);
+  --maxw:1280px;
+  --radius:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+html.no-anim{scroll-behavior:auto}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--f-body);font-size:1rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  min-height:100vh;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit}
+ul{list-style:none}
+::selection{background:var(--violet);color:#fff}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:#2c2c40;border-radius:99px;border:3px solid var(--bg-2)}
+::-webkit-scrollbar-thumb:hover{background:var(--violet)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* achtergrond-canvas + korrel */
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+/* skip + progress */
+.skip-link{position:fixed;top:0;left:0;z-index:400;background:var(--violet);color:#fff;padding:.7rem 1.2rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transform:translateY(-120%);transition:transform .3s var(--ease)}
+.skip-link:focus{transform:translateY(0)}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:linear-gradient(90deg,var(--pink),var(--violet),var(--blue),var(--teal));transform:scaleX(0);transform-origin:left center}
+html.no-anim .scroll-progress{display:none}
+
+/* header */
+.header{position:fixed;top:0;left:0;right:0;z-index:150;height:var(--header-h);display:flex;align-items:center;transition:background-color .4s,border-color .4s;border-bottom:1px solid transparent}
+.header.is-solid{background:rgba(10,10,18,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--f-display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.brand .dot{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 0deg,var(--pink),var(--violet),var(--blue),var(--teal),var(--pink));flex:none}
+html.anim-ok .brand .dot{animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.header-right{display:flex;align-items:center;gap:1.2rem;font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.header-right a{transition:color .3s}
+.header-right a:hover{color:var(--text)}
+.header-count{display:inline-flex;align-items:center;gap:.45rem}
+.header-count b{color:var(--text);font-weight:700}
+@media (max-width:560px){.header-right .hide-sm{display:none}}
+
+/* hero */
+.hero{padding-top:calc(var(--header-h) + clamp(1.1rem,3vw,2.5rem));padding-bottom:clamp(1.2rem,2.5vw,2rem);text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-mono);font-size:.7rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding:.45rem 1rem;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.02)}
+.eyebrow .live{width:8px;height:8px;border-radius:50%;background:var(--teal);position:relative}
+.eyebrow .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--teal)}
+html.anim-ok .eyebrow .live::after{animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.1rem,5.5vw,4.5rem);line-height:.97;letter-spacing:-.03em;margin:1rem auto .75rem;max-width:20ch}
+.hero h1 .grad{
+  background:linear-gradient(100deg,var(--pink),var(--violet) 30%,var(--blue) 60%,var(--teal));
+  background-size:220% 220%;-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+html.anim-ok .hero h1 .grad{animation:flow 9s ease-in-out infinite}
+@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero p.lead{color:var(--muted);font-size:clamp(.95rem,1.5vw,1.15rem);max-width:58ch;margin:0 auto 1.4rem}
+.hero-cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 1.5rem;border-radius:99px;border:1px solid var(--line-strong);color:var(--text);transition:transform .5s var(--ease),background-color .3s,border-color .3s,color .3s;will-change:transform}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:linear-gradient(100deg,var(--pink),var(--violet),var(--blue));background-size:200% 200%;color:#fff;border-color:transparent;box-shadow:0 14px 34px -14px rgba(160,107,255,.7)}
+html.anim-ok .btn-primary{animation:flow 6s ease-in-out infinite}
+.btn-ghost:hover{border-color:var(--violet);color:#fff}
+/* stat-pills */
+.pills{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:baseline;gap:.45rem;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;color:var(--muted);padding:.5rem .9rem;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.02)}
+.pill b{font-size:.92rem;color:var(--text)}
+.pill .swatch{width:9px;height:9px;border-radius:3px}
+html.anim-ok .hero>.wrap>*{opacity:0;transform:translateY(24px);animation:rise .8s var(--ease) forwards}
+html.anim-ok .hero .eyebrow{animation-delay:.05s}
+html.anim-ok .hero h1{animation-delay:.16s}
+html.anim-ok .hero .lead{animation-delay:.28s}
+html.anim-ok .hero .hero-cta{animation-delay:.4s}
+html.anim-ok .hero .pills{animation-delay:.5s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* toolbar */
+.toolbar{position:sticky;top:var(--header-h);z-index:90;padding-block:1rem;background:rgba(10,10,18,.66);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.toolbar .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:220px}
+.search input{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:99px;color:var(--text);padding:.7rem 1rem .7rem 2.5rem;transition:border-color .3s,background-color .3s}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{outline:none;border-color:var(--violet);background:var(--surface-2)}
+.search svg{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint);pointer-events:none}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:.55rem .9rem;border-radius:99px;border:1px solid var(--line-strong);color:var(--muted);display:inline-flex;align-items:center;gap:.45rem;transition:color .25s,border-color .25s,background-color .25s,transform .25s var(--ease)}
+.chip .swatch{width:8px;height:8px;border-radius:3px;background:var(--c,var(--muted))}
+.chip .n{color:var(--faint);font-size:.62rem}
+.chip:hover{color:var(--text);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{color:var(--fg,#fff);border-color:transparent;background:var(--c,var(--violet))}
+.chip[aria-pressed="true"] .swatch{background:var(--fg,rgba(255,255,255,.9));opacity:.9}
+.chip[aria-pressed="true"] .n{color:var(--fg,#fff);opacity:.9}
+.toolbar .features-row{margin-top:.6rem;align-items:flex-start;gap:.6rem}
+.features-label{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:.55rem;flex:0 0 auto}
+.chip--feature{text-transform:none;letter-spacing:.01em;font-size:.66rem;padding:.45rem .7rem;border-color:var(--line);color:var(--faint);background:transparent}
+.chip--feature:hover{color:var(--text);border-color:var(--line-strong)}
+.chip--feature[aria-pressed="true"]{color:#0a0a12;border-color:transparent;background:var(--teal)}
+.chip--feature[aria-pressed="true"] .n{color:rgba(10,10,18,.65)}
+.toolbar .controls-row{margin-top:.6rem;gap:1.1rem}
+.control{display:inline-flex;align-items:center;gap:.5rem}
+.control-label{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:99px;overflow:hidden}
+.seg-btn{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;padding:.4rem .8rem;color:var(--muted);transition:color .2s,background-color .2s}
+.seg-btn+.seg-btn{border-left:1px solid var(--line-strong)}
+.seg-btn:hover{color:var(--text)}
+.seg-btn[aria-pressed="true"]{color:#fff;background:var(--violet)}
+.select{font-family:var(--f-mono);font-size:.68rem;background:var(--surface);border:1px solid var(--line-strong);border-radius:99px;color:var(--text);padding:.4rem 1.8rem .4rem .8rem;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23999' stroke-width='1.6'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center;background-size:13px}
+.select:focus{outline:none;border-color:var(--violet)}
+.filters-toggle{display:none;align-items:center;gap:.55rem;width:100%;margin-top:.7rem;padding:.65rem 1rem;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:99px;cursor:pointer;transition:border-color .2s}
+.filters-toggle:hover{border-color:var(--violet)}
+.filters-toggle .chev{width:14px;height:14px;margin-left:auto;transition:transform .25s var(--ease)}
+.filters-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.filters-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.15rem;height:1.15rem;padding:0 .35rem;border-radius:99px;background:var(--violet);color:#fff;font-size:.62rem;letter-spacing:0}
+.filters-badge[hidden]{display:none}
+.more-filters{display:none}
+@media (min-width:681px){.filters-toggle{display:inline-flex;width:auto;margin-top:.7rem}.more-filters.is-open{display:contents}}
+@media (max-width:680px){
+  .toolbar .wrap{flex-direction:column;align-items:stretch;overflow:hidden}
+  .chips{justify-content:flex-start;overflow-x:auto;padding-bottom:.2rem;min-width:0;width:100%}
+  #chips{flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;min-width:0}
+  #chips::-webkit-scrollbar{display:none}
+  #chips .chip{flex:0 0 auto;scroll-snap-align:start}
+  .features-label{padding-top:0}
+  .controls-row{flex-direction:column;align-items:stretch}
+  .control{justify-content:space-between}
+  .seg,.select{flex:1}
+  .filters-toggle{display:flex}
+  .more-filters{display:none}
+  .more-filters.is-open{display:block}
+}
+
+/* result-meta */
+.meta-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:clamp(1.5rem,3vw,2.2rem);padding-bottom:1rem}
+.meta-row h2{font-family:var(--f-display);font-weight:700;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:-.01em}
+.meta-row .count{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.meta-row .count b{color:var(--teal)}
+
+/* grid + kaarten */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,1.2vw,1.1rem);padding-bottom:clamp(3rem,6vw,5rem)}
+@media (max-width:1340px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb, var(--tier-c, #fff) 50%, var(--line-strong));box-shadow:0 30px 60px -34px rgba(0,0,0,.85),0 0 0 1px color-mix(in srgb, var(--tier-c, #fff) 22%, transparent)}
+.card.is-hidden{display:none}
+.card--wide{grid-column:span 2}
+@media (min-width:721px){.card--wide{display:grid;grid-template-columns:1.05fr 1fr}.card--wide .thumb{aspect-ratio:auto;min-height:100%}}
+@media (max-width:520px){.card--wide{grid-column:auto}}
+.thumb{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--g1,#444),var(--g2,#222))}
+.thumb .emoji{font-size:2.8rem;filter:drop-shadow(0 6px 16px rgba(0,0,0,.4));transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .thumb .emoji{transform:scale(1.16) rotate(-6deg)}
+.thumb .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.thumb .shot.loaded{opacity:1}
+.thumb.has-shot .emoji{display:none}
+.card:hover .thumb .shot.loaded{transform:scale(1.05)}
+.thumb .num{position:absolute;top:.7rem;left:.8rem;font-family:var(--f-mono);font-size:.74rem;font-weight:700;color:rgba(255,255,255,.92);background:rgba(0,0,0,.32);padding:.2rem .55rem;border-radius:99px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.thumb .badge{position:absolute;top:.7rem;right:.8rem;font-family:var(--f-mono);font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0a0a12;padding:.24rem .6rem;border-radius:99px;background:var(--bc,#fff)}
+.thumb .dl{position:absolute;bottom:.7rem;right:.8rem;z-index:3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease),background-color .2s}
+.card:hover .thumb .dl,.thumb .dl:focus-visible{opacity:1;transform:none}
+.thumb .dl:hover{background:var(--violet)}
+.thumb .dl svg{width:15px;height:15px}
+@media (hover:none){.thumb .dl{opacity:1;transform:none}}
+.thumb .edit{position:absolute;bottom:.7rem;right:5.7rem;z-index:3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease),background-color .2s}
+.card:hover .thumb .edit,.thumb .edit:focus-visible{opacity:1;transform:none}
+.thumb .edit:hover{background:var(--violet)}
+.thumb .edit svg{width:15px;height:15px}
+@media (hover:none){.thumb .edit{opacity:1;transform:none}}
+.thumb .preview-btn{position:absolute;bottom:.7rem;right:3.2rem;z-index:3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;color:#fff;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease),background-color .2s}
+.card:hover .thumb .preview-btn,.thumb .preview-btn:focus-visible{opacity:1;transform:none}
+.thumb .preview-btn:hover{background:var(--violet)}
+.thumb .preview-btn svg{width:16px;height:16px}
+@media (hover:none){.thumb .preview-btn{opacity:1;transform:none}}
+.thumb .fav-btn{position:absolute;bottom:.7rem;left:.8rem;z-index:3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;color:#fff;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease),background-color .2s}
+.card:hover .thumb .fav-btn,.thumb .fav-btn:focus-visible,.thumb .fav-btn.is-fav{opacity:1;transform:none}
+.thumb .fav-btn:hover,.thumb .fav-btn.is-fav{background:var(--pink)}
+.thumb .fav-btn svg{width:14px;height:14px}
+.thumb .fav-btn.is-fav svg{fill:currentColor}
+@media (hover:none){.thumb .fav-btn{opacity:1;transform:none}}
+/* ---- live preview-lightbox ---- */
+.pv-modal{position:fixed;inset:0;z-index:200;display:none;padding:clamp(.6rem,2.5vw,2rem);background:rgba(6,6,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .25s var(--ease)}
+.pv-modal.is-open{display:flex;align-items:center;justify-content:center;opacity:1}
+.pv-dialog{display:flex;flex-direction:column;width:min(1180px,100%);height:min(860px,100%);background:var(--surface,#15151f);border:1px solid var(--line-strong,rgba(255,255,255,.16));border-radius:16px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.55);transform:translateY(12px) scale(.985);transition:transform .3s var(--ease)}
+.pv-modal.is-open .pv-dialog{transform:none}
+.pv-bar{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-bottom:1px solid var(--line,rgba(255,255,255,.09));flex-wrap:wrap}
+.pv-bar .pv-title{font-family:var(--f-display);font-weight:700;font-size:1rem;letter-spacing:-.01em;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.pv-seg{display:inline-flex;border:1px solid var(--line-strong,rgba(255,255,255,.16));border-radius:99px;overflow:hidden}
+.pv-seg button{padding:.4rem .8rem;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:transparent;border:none;cursor:pointer;transition:background-color .2s,color .2s}
+.pv-seg button[aria-pressed="true"]{background:var(--violet,#6a5bff);color:#fff}
+.pv-act{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text);text-decoration:none;background:transparent;border:1px solid var(--line-strong,rgba(255,255,255,.16));border-radius:99px;cursor:pointer;transition:border-color .2s,color .2s}
+.pv-act:hover{border-color:var(--violet,#6a5bff);color:#fff}
+.pv-act svg{width:13px;height:13px}
+.pv-close{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong,rgba(255,255,255,.16));background:transparent;color:var(--text);cursor:pointer;transition:background-color .2s,border-color .2s}
+.pv-close:hover{background:var(--violet,#6a5bff);border-color:var(--violet,#6a5bff);color:#fff}
+.pv-close svg{width:16px;height:16px}
+.pv-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(rgba(255,255,255,.025) 0% 25%,transparent 0% 50%) 0/22px 22px}
+.pv-frame{width:100%;height:100%;border:0;background:#fff;transition:width .3s var(--ease),max-height .3s var(--ease),border-radius .3s var(--ease)}
+.pv-stage.is-mobile .pv-frame{width:390px;max-width:100%;max-height:calc(100% - 1.4rem);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+@media (max-width:640px){.pv-bar .pv-title{max-width:100%;width:100%;order:-1}.pv-seg{display:none}}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);transform:translateX(-120%);transition:transform .7s var(--ease);pointer-events:none}
+.card:hover .thumb::after{transform:translateX(120%)}
+.body{display:flex;flex-direction:column;flex:1;padding:1.2rem 1.3rem 1.35rem;gap:.5rem}
+.body h3{font-family:var(--f-display);font-weight:700;font-size:1.18rem;letter-spacing:-.01em}
+.body p{color:var(--muted);font-size:.88rem;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.body .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}
+.body .tags .tag{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.2rem .5rem;position:relative;z-index:2;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
+.body .tags .tag:hover{color:var(--text);border-color:var(--line-strong)}
+.body .tags .tag[aria-pressed="true"]{color:#0a0a12;background:var(--teal);border-color:transparent}
+.card-link{position:absolute;inset:0;z-index:1;font-size:0;color:transparent}
+.card-link:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.body .go{display:inline-flex;align-items:center;gap:.4rem;margin-top:.7rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .3s,gap .3s}
+.body .go svg{width:13px;height:13px}
+.card:hover .body .go{color:var(--teal);gap:.7rem}
+.card--wide .body{padding:clamp(1.4rem,2.5vw,2.2rem)}
+.card--wide .body h3{font-size:1.5rem}
+.card--wide .body p{font-size:.98rem;-webkit-line-clamp:5}
+
+/* tier top-accent */
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--tier-c,var(--line));z-index:2;border-radius:var(--radius) var(--radius) 0 0}
+
+/* Studio-link in card body */
+.body .studio-link{display:inline-flex;align-items:center;gap:.35rem;margin-top:.55rem;font-family:var(--f-mono);font-size:.65rem;letter-spacing:.07em;text-transform:uppercase;color:var(--violet);position:relative;z-index:2;transition:color .2s,gap .2s;width:fit-content}
+.body .studio-link svg{width:11px;height:11px;flex:none}
+.body .studio-link:hover{color:var(--pink);gap:.5rem}
+
+/* reveal */
+html.anim-ok .card.reveal{opacity:0;transform:translateY(26px)}
+html.anim-ok .card.reveal.in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
+html.anim-ok .card.in{transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+
+/* lege staat */
+.empty{display:none;text-align:center;padding:4rem 1rem 5rem;color:var(--muted)}
+.empty.show{display:block}
+.empty .big{font-size:2.4rem;margin-bottom:.6rem}
+.empty button{margin-top:1rem;font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);border-bottom:1px solid var(--teal);padding-bottom:2px}
+
+/* footer */
+.footer{border-top:1px solid var(--line);padding-block:clamp(2.5rem,5vw,4rem);position:relative;z-index:2}
+.footer .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+@media (max-width:720px){.footer .wrap{grid-template-columns:1fr}}
+.footer .blurb{color:var(--muted);font-size:.92rem;max-width:42ch;margin-top:.8rem}
+.footer h4{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:.9rem}
+.footer code{font-family:var(--f-mono);font-size:.82rem;color:var(--teal);background:var(--surface);border:1px solid var(--line);padding:.15rem .45rem;border-radius:6px}
+.footer ul{display:grid;gap:.5rem;font-size:.9rem}
+.footer ul a{color:var(--muted);transition:color .3s}
+.footer ul a:hover{color:var(--text)}
+.footer .bottom{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--f-mono);font-size:.7rem;color:var(--faint)}
+
+/* ── mobiel: hero compact ──────────────────────────────── */
+@media (max-width:600px){
+  .hero{padding-top:calc(var(--header-h) + .9rem);padding-bottom:.9rem}
+  .hero h1{font-size:clamp(1.75rem,8.5vw,2.4rem);margin:.7rem auto .6rem;max-width:100%}
+  .hero p.lead{display:none}
+  .hero-cta{margin-bottom:1rem;gap:.55rem}
+  .btn{padding:.8rem 1.2rem;font-size:.72rem}
+  .pills{display:none}
+  .eyebrow{font-size:.62rem;padding:.38rem .8rem;letter-spacing:.18em}
+}
+@media (max-width:600px){
+  .meta-row{padding-top:1rem;padding-bottom:.75rem}
+  .body{padding:1rem 1.1rem 1.15rem}
+  .body h3{font-size:1.05rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.anim-ok .hero>.wrap>*{opacity:1;transform:none;animation:none}
+  .thumb::after{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#collectie">Direct naar de templates</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bron"><span class="dot" aria-hidden="true"></span>Bron</a>
+    <div class="header-right">
+      <span class="header-count hide-sm"><b id="hcount">60</b> templates</span>
+      <a href="#collectie">Collectie</a>
+      <a href="#over" class="hide-sm">Over</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introductie">
+    <div class="wrap">
+      <span class="eyebrow" id="eyebrow"><span class="live" aria-hidden="true"></span><span id="eyebrow-count">154</span> kant-en-klare websites · pure HTML/CSS/JS</span>
+      <h1>Kant-en-klare <span class="grad">website-templates.</span></h1>
+      <p class="lead">Van strakke bedrijfssites tot premium animaties, twee flagships en signature-designs met live canvas. Klik, kopieer, klaar — geen build-tools nodig.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="surprise" type="button">Verras me
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </button>
+        <a class="btn btn-ghost" href="#collectie">Naar de collectie
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
+        </a>
+      </div>
+      <div class="pills" id="pills" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="toolbar" id="collectie">
+    <div class="wrap">
+      <label class="search">
+        <span class="sr-only">Zoek een template</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+        <input id="search" type="search" placeholder="Zoek op naam of type… ( / )" autocomplete="off">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filter op type"></div>
+    </div>
+    <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="moreFilters">
+      <span>Meer filters</span>
+      <span class="filters-badge" id="filtersBadge" hidden aria-hidden="true">0</span>
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+    </button>
+    <div class="more-filters" id="moreFilters">
+    <div class="wrap features-row" id="featuresRow" hidden>
+      <span class="features-label">Features</span>
+      <div class="chips chips--features" id="featureChips" role="group" aria-label="Filter op feature"></div>
+    </div>
+    <div class="wrap controls-row">
+      <div class="control">
+        <span class="control-label">Sfeer</span>
+        <div class="seg" id="schemeSeg" role="group" aria-label="Filter op sfeer">
+          <button type="button" class="seg-btn" data-scheme="alle" aria-pressed="true">Alle</button>
+          <button type="button" class="seg-btn" data-scheme="light" aria-pressed="false">Licht</button>
+          <button type="button" class="seg-btn" data-scheme="dark" aria-pressed="false">Donker</button>
+        </div>
+      </div>
+      <label class="control">
+        <span class="control-label">Sector</span>
+        <select id="sectorSel" class="select" aria-label="Filter op sector"></select>
+      </label>
+      <label class="control">
+        <span class="control-label">Sorteer</span>
+        <select id="sortSel" class="select" aria-label="Sorteer templates">
+          <option value="num">Nummer</option>
+          <option value="az">A–Z</option>
+          <option value="new">Nieuwste eerst</option>
+          <option value="adv">Meest uitgebreid</option>
+        </select>
+      </label>
+    </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="meta-row" aria-live="polite" aria-atomic="true">
+      <h2 id="resultTitle">Alle templates</h2>
+      <p class="count"><b id="resultCount">60</b> van <span id="resultTotal">60</span> getoond</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" role="status">
+      <div class="big">🔍</div>
+      <p>Geen templates gevonden voor deze combinatie.</p>
+      <button type="button" id="reset">Filters wissen</button>
+    </div>
+  </div>
+
+  <footer class="footer" id="over">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="#top" aria-label="Bron"><span class="dot" aria-hidden="true"></span>Bron</a>
+        <p class="blurb">154 complete, responsive templates — pure HTML, CSS en JavaScript, zonder build-tools of dependencies. Elke template staat in zijn eigen map onder <code>templates/</code>. De nieuwste worden gebouwd uit korte recepten met een gedeelde kern (<code>_kit/</code>).</p>
+      </div>
+      <div>
+        <h4>In de collectie</h4>
+        <ul>
+          <li><a href="#collectie">Alle <span id="footerCount">templates</span></a></li>
+          <li><a href="templates/19-studio/index.html" target="_blank" rel="noopener">Flagship: Studio Kaap</a></li>
+          <li><a href="templates/23-sterrenwacht/index.html" target="_blank" rel="noopener">Canvas: Sterrenwacht</a></li>
+          <li><a href="templates/28-atlas/index.html" target="_blank" rel="noopener">Aanpasbaar: Atlas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Lokaal bekijken</h4>
+        <ul>
+          <li><code>python -m http.server</code></li>
+          <li><code>npx serve</code></li>
+          <li>of dubbelklik <code>index.html</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap bottom">
+      <span>&copy; <span id="year">2026</span> — Bron. Met plezier gemaakt.</span>
+      <span>Responsive · toegankelijk · reduced-motion-veilig</span>
+    </div>
+  </footer>
+</main>
+
+<div class="pv-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle" aria-hidden="true">
+  <div class="pv-dialog">
+    <div class="pv-bar">
+      <span class="pv-title" id="pvTitle">Preview</span>
+      <div class="pv-seg" role="group" aria-label="Previewbreedte">
+        <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-device="mobile" aria-pressed="false">Mobiel</button>
+      </div>
+      <a class="pv-act" id="pvOpen" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2.5H14V7M14 2.5 7.5 9"/></svg>
+        Open
+      </a>
+      <a class="pv-act" id="pvDl" href="#" download>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10"/></svg>
+        Zip
+      </a>
+      <button type="button" class="pv-close" id="pvClose" aria-label="Sluit preview">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="pv-stage" id="pvStage">
+      <iframe class="pv-frame" id="pvFrame" title="Live preview van de geselecteerde template" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---- live preview-lightbox: opent de echte template in een iframe ---- */
+(function () {
+  var doc = document;
+  var modal = doc.getElementById('previewModal');
+  var grid = doc.getElementById('grid');
+  if (!modal || !grid) { return; }
+  var frame = doc.getElementById('pvFrame');
+  var titleEl = doc.getElementById('pvTitle');
+  var openLink = doc.getElementById('pvOpen');
+  var dlLink = doc.getElementById('pvDl');
+  var stage = doc.getElementById('pvStage');
+  var closeBtn = doc.getElementById('pvClose');
+  var deviceBtns = Array.prototype.slice.call(modal.querySelectorAll('[data-device]'));
+  var lastFocus = null;
+
+  function setDevice(mode) {
+    stage.classList.toggle('is-mobile', mode === 'mobile');
+    deviceBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-device') === mode ? 'true' : 'false'); });
+  }
+  function open(card) {
+    var href = card.getAttribute('data-href');
+    if (!href) { return; }
+    lastFocus = doc.activeElement;
+    titleEl.textContent = card.getAttribute('data-title-display') || card.querySelector('h3') && card.querySelector('h3').textContent || 'Preview';
+    openLink.href = href;
+    var dl = card.getAttribute('data-dl');
+    if (dl) { dlLink.href = dl; dlLink.hidden = false; } else { dlLink.hidden = true; }
+    setDevice('desktop');
+    frame.src = href;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    doc.documentElement.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function close() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    doc.documentElement.style.overflow = '';
+    frame.src = 'about:blank';
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+
+  grid.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-preview]') : null;
+    if (!btn || !grid.contains(btn)) { return; }
+    e.preventDefault(); e.stopPropagation();
+    var card = btn.closest('.card');
+    if (card) { open(card); }
+  });
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) { close(); } });
+  deviceBtns.forEach(function (b) { b.addEventListener('click', function () { setDevice(b.getAttribute('data-device')); }); });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) { close(); }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var reduced = false; try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* ---- data ---- */
+  var TIERS = {
+    basis:      { label: 'Basis',      color: 'var(--blue)' },
+    premium:    { label: 'Premium',    color: 'var(--gold)', fg: '#0a0a12' },
+    flagship:   { label: 'Flagship',   color: 'var(--coral)' },
+    signature:  { label: 'Signature',  color: 'var(--violet)' },
+    aanpasbaar: { label: 'Aanpasbaar', color: 'var(--teal)', fg: '#0a0a12' },
+    maatwerk: { label: 'Maatwerk', color: '#e0728a' },
+    grafisch: { label: 'Grafisch', color: '#c2f53a', fg: '#0a0a12' },
+    editorial: { label: 'Editorieel', color: '#6a8cff' }
+  };
+  /* @gallery:start — GEGENEREERD uit templates.json door _kit/gallery.mjs. NIET handmatig bewerken. */
+  var T = [
+    ["01","01-business","MERIDIAAN — consultancy","Zelfverzekerd corporate-premium one-pager in ink/navy × koper (Fraunces): propositie-hero met stat-badge, tellende cijfers, diensten met SVG-iconen, 4-staps werkwijze, cases met metrics, FAQ-accordeon en offerteformulier met validatie.","premium","🧭","#b87333","#13233a",["Zakelijk","Consultancy","Premium"],"light+dark","corporate"],
+    ["02","02-portfolio","Portfolio","Donker, creatief portfolio voor een designer of developer, met projectgrid.","basis","🎨","#0d0d0f","#2a2a18",[],"dark","creatief"],
+    ["03","03-saas","SaaS / Software","Productlanding met features, prijzen (maand/jaar) en een FAQ-accordion.","basis","🚀","#7c3aed","#2563eb",[],"light","tech"],
+    ["04","04-restaurant","Restaurant","Warme, elegante site met menu, galerij en reserveringsformulier.","basis","🍽️","#1f3d2b","#c1572c",[],"light","horeca"],
+    ["05","05-agency","Agency / Studio","Bold, high-contrast bureausite met grote typografie, cases en statistieken.","basis","⚡","#0a0a0a","#2b50ff",[],"dark","creatief"],
+    ["06","06-blog","Blog / Magazine","Redactionele homepage met uitgelicht artikel, artikelgrid en nieuwsbrief.","basis","📰","#d6334c","#7c1d2b",[],"light","media"],
+    ["07","07-webshop","Webshop","E-commerce met productgrid, categorieën en een werkende winkelmand-teller.","basis","🛍️","#111827","#ff4d4d",[],"light","retail"],
+    ["08","08-fotografie","Fotografie","Minimalistisch fotografieportfolio met galerij en categorie-filter.","basis","📷","#1a1a1a","#555555",[],"light","creatief"],
+    ["09","09-event","Event / Congres","Energieke landing met countdown-timer, sprekers, programma en tickets.","basis","🎟️","#6d28d9","#ec4899",[],"dark","event"],
+    ["10","10-cv","CV / Resumé","Persoonlijke one-page CV met animerende vaardigheidsbalken en tijdlijn.","basis","👤","#0d9488","#0f766e",[],"light","persoonlijk"],
+    ["11","11-architectuur","Architectuur Studio","Editorial design met preloader, parallax, scroll-tekst en magnetische knop.","premium","🏛️","#1a1816","#a67c52",[],"light","creatief"],
+    ["12","12-hotel","Boutique Hotel","Vijfsterren-uitstraling met boekingsbalk, gouden details en quote-carrousel.","premium","🛎️","#101713","#b89b5e",[],"dark","horeca"],
+    ["13","13-fintech","Fintech / Bank","3D-tilt bankpas, live transactiefeed, bento-grid en glasmorfisme.","premium","💳","#0a0c10","#00e389",[],"dark","finance"],
+    ["14","14-fashion","Fashion / Maison","Haute-couture-minimalisme met curtain-reveal, lookbook en asymmetrisch grid.","premium","🕊️","#f4f2ee","#1a1a1a",[],"light","retail"],
+    ["15","15-wellness","Wellness / Spa","Serene luxe met adem-widget, boogvormige maskers en tekenende tijdlijn.","premium","🌿","#9aa88f","#3a4438",[],"light","gezondheid"],
+    ["16","16-bouw","ZZP Metselaar","Blueprint-stijl met zelftekenende troffel, voor/na-slider en projectfilter.","premium","🧱","#0d0f12","#3b82f6",[],"dark","diensten"],
+    ["17","17-koffie","Koffiebranderij","Crème/karamel met stoom-animaties, brandgraad-meters en procestijdlijn.","premium","☕","#f6f1e7","#c47a3d",[],"light","horeca"],
+    ["18","18-gym","Boxing Gym","Rauw zwart/acid-geel met dubbele marquee, duotone-foto’s en lesrooster-tabs.","premium","🥊","#0b0b0c","#d8f24b",[],"dark","gezondheid"],
+    ["19","19-studio","Studio Kaap","Het pronkstuk: de sterkste features uit de hele galerij gebundeld in één donkere flagship.","flagship","✦","#0b0b0d","#ff5a36",["Flagship"],"dark","creatief"],
+    ["20","20-buitenplaats","Buitenplaats","De lichte tegenpool: serif-tuinarchitectuur met curtain-reveal en seizoenstijdlijn.","flagship","🌿","#f3f1ea","#2e5b3f",["Flagship"],"light","diensten"],
+    ["21","21-letterstudio","Letterstudio","Interactief specimen-lab met bewerkbaar reuze-proefwoord en scroll-morfend variabel font.","signature","🔠","#e4e4ff","#6260ff",[],"light","creatief"],
+    ["22","22-museum","Museum / Kunsthal","Live “nu geopend”-status, sleepbare collectiestrook en volwaardige lightbox.","signature","🖼️","#fbeaeb","#3447aa",[],"light","cultuur"],
+    ["23","23-sterrenwacht","Sterrenwacht","Canvas-sterrenhemel, bouw-je-eigen-sterrenbeeld en een maanfase berekend uit de datum.","signature","🔭","#070b18","#f0b94c",["Canvas"],"dark","cultuur"],
+    ["24","24-atelier","Generatieve Studio","Live stroomveld-canvas: stuur dichtheid en turbulentie met sliders en download als PNG.","signature","🌀","#16140f","#1b29ff",["Canvas"],"light","creatief"],
+    ["25","25-makelaar","Makelaar / Vastgoed","Generator-template: diensten, uitgelicht aanbod, courtage-tarieven, FAQ en waardebepaling.","basis","🏡","#19201c","#1f6f5c",["Recept"],"light","diensten"],
+    ["26","26-helder","Helder — digitale studio","Algemene studio met split-hero, zigzag-rijen, showcase en proces — violet × lime.","basis","💡","#6a2be6","#88c425",["Recept"],"light","algemeen"],
+    ["27","27-nocturne","Nocturne — creatieve studio","Donkere agency met center-hero, kinetische marquee, interactieve tabs en team — mint × lila.","basis","🌙","#0d0f13","#5fe9ad",["Recept"],"dark","algemeen"],
+    ["28","28-atlas","Atlas — aanpasbare starter","Live thema-editor: kleur, modus, hoeken en lettertype live aanpassen en kopiëren als CSS.","aanpasbaar","🎨","#4f46e5","#ec4899",["Recept","Thema-editor"],"light+dark","algemeen"],
+    ["29","29-noorderlicht","Noorderlicht — arctische reizen","Reisbureau met een canvas-aurora die over de sterren golft — plus bestemmingen en aurora-garantie.","signature","🌌","#060c18","#5ef0b0",["Canvas"],"dark","reizen"],
+    ["30","30-vinyl","Groef — platenlabel","Onafhankelijk label met een draaiende plaat en audiovisualizer — speel een groove en kijk mee.","signature","💿","#161009","#e2562b",["WebAudio","Canvas"],"dark","muziek"],
+    ["31","31-arcade","Neonburcht — game studio","Synthwave game studio met een neon perspectief-grid en ondergaande zon, live op canvas.","signature","🕹️","#140426","#ff5da2",["Canvas"],"dark","games"],
+    ["32","32-kwekerij","Wildgroei — stadskwekerij","Plantenwinkel waar recursieve planten voor je ogen de hero in groeien.","signature","🪴","#f3f1e6","#3f7d3a",["Canvas"],"light","retail"],
+    ["33","33-keramiek","Draaischijf — keramiekstudio","Pottenbakker met een draaischijf: sleep over de klei en vorm je eigen vaas.","signature","🏺","#efe7dd","#b5532e",["Interactief","Canvas"],"light","creatief"],
+    ["34","34-parfum","Sillage — geurhuis","Parfumhuis met opstijgende inkt/rook-diffusie en een interactieve geurpiramide.","signature","🌫️","#16100c","#c9a24b",["Canvas"],"dark","retail"],
+    ["35","35-data","Meetlat — data & dashboards","Data-consultancy met een live animerende dashboard-grafiek en KPI’s op canvas.","signature","📊","#0c1018","#b6f23d",["Canvas","Live"],"dark","tech"],
+    ["36","36-tattoo","Inktzwart — tattoo studio","Tattoo studio: teken met je cursor in zwarte en rode inkt op crèmepapier.","signature","✒️","#f2ece0","#d11a26",["Interactief","Canvas"],"light","creatief"],
+    ["37","37-getij","Tij — surfschool","Surfschool met een gelaagde, golvende zee op canvas en een zonnige strandclub-vibe.","signature","🏄","#eaf1ee","#0fa3a3",["Canvas"],"light","sport"],
+    ["38","38-lab","Synaps — AI-lab","Toegepast AI-lab met een neuraal deeltjesnetwerk dat op je muis reageert.","signature","🧠","#07090f","#6e8cff",["Interactief","Canvas"],"dark","tech"],
+    ["39","39-vlier","Vlier — bistro & natuurwijn","Handgemaakte, redactionele restaurantsite met echte foto’s, een getypte menukaart en een live open/dicht-status — bewust géén template-look.","maatwerk","🍷","#f3eee4","#7a2230",["Foto’s","Menukaart","Hand-made"],"light","horeca"],
+    ["40","40-klaver","Klaver — tandartspraktijk","Rustige, met de hand gebouwde healthcare-site: licht en luchtig, met echte foto’s, een open-status uit de openingstijden en een vriendelijk afspraakformulier.","maatwerk","🦷","#eef5f3","#1f9e92",["Foto’s","Hand-made"],"light","gezondheid"],
+    ["41","41-boekhandel","Marginalia — boekhandel","Literaire boekhandel als krant-masthead met meerkoloms voorpagina en sticky scroll-spy inhoudsindex; tips, agenda en open-status.","maatwerk","📚","#f4efe3","#1f4035",["Magazine","Scroll-spy"],"light","retail"],
+    ["42","42-advocaten","Hagedoorn & Vis — advocaten","Gezaghebbend advocatenkantoor met vaste side-rail navigatie naast scrollende content; rechtsgebieden, aanpak en intakeformulier — navy × goud.","maatwerk","⚖️","#13213a","#b08d4f",["Side-rail","Intake"],"dark","juridisch"],
+    ["43","43-barbier","Stoppel — barbier","Stoere barbershop met schermvullende beeld-hero en info-/status-kaarten die over de hero-rand schuiven; prijslijst en boek-een-stoel — donker × amber.","maatwerk","💈","#15110d","#d98a3a",["Full-bleed","Overlap"],"dark","creatief"],
+    ["44","44-bloemist","Veld — bloemist","Botanische bloemist met gecentreerde redactionele hero en volle-breedte banden; seizoensboeketten (echte foto’s), abonnement en nieuwsbrief — salie × oudroze.","maatwerk","🌷","#f6f3ec","#8a9a7b",["Banden","Foto’s"],"light","retail"],
+    ["45","45-meubel","Eik & Es — meubels","Minimalistische meubelwinkel als bento-raster van ongelijke tegels met echte productfoto’s; collecties, werkplaats en showroom — neutraal × hout.","maatwerk","🪑","#f3f0e9","#9a7b56",["Bento","Foto’s"],"light","retail"],
+    ["46","46-bakkerij","Desem — bakkerij","Ambachtelijke bakkerij met utility-bar (open-status), klassieke nav en zigzag-secties; getypte kaart, ambacht-verhaal en brood bestellen — slab-serif.","maatwerk","🥖","#f5ede0","#c0612e",["Zigzag","Open-status"],"light","horeca"],
+    ["47","47-yoga","Adem — yogastudio","Rustige yogastudio, minimaal en gecentreerd met veel witruimte; ademcirkel, weekrooster met vandaag-markering en proefles — zand × terracotta.","maatwerk","🧘","#efe9df","#c1714e",["Minimal","Weekrooster"],"light","gezondheid"],
+    ["48","48-fiets","Spaak — fietsenwinkel","Energieke fietsenwinkel met split-hero en asymmetrisch mozaïek-grid; reparatie-prijslijst en plan-je-reparatie — oranje, vet grotesk.","maatwerk","🚲","#f4f1ea","#f2641e",["Split-hero","Mozaïek"],"light","retail"],
+    ["49","49-dierenarts","Poot & Pels — dierenarts","Vriendelijke dierenarts met spoed-utilitybalk, klassieke nav en zigzag-blokken; diensten, 24/7 spoed, open-status en afspraakformulier — geel × blauw.","maatwerk","🐾","#fffaf0","#f4b324",["Zigzag","Spoedbalk"],"light","gezondheid"],
+    ["50","50-kaas","Wrongel — kaaswinkel","Ambachtelijke kaaswinkel & affineur als katern-magazine met sticky genummerde sectie-index; assortiment per kilo, proefplank en open-status.","maatwerk","🧀","#f4ecdb","#8c3b2e",["Magazine","Scroll-spy"],"light","retail"],
+    ["51","51-finedining","Maas — fine dining","Luxe restaurant, minimaal en gecentreerd op één smalle as met didone-typografie; getypt zevengangen-proefmenu en open-status — donker × goud.","maatwerk","🍽️","#0e0d0b","#c9a86a",["Minimal","Proefmenu"],"dark","horeca"],
+    ["52","52-architect","Grond — architecten","Beton-minimalistisch architectenbureau met vaste side-rail nav (scroll-spy) naast een rustig projectraster met grote beelden.","maatwerk","📐","#ece9e3","#b4552c",["Side-rail","Scroll-spy"],"light","creatief"],
+    ["53","53-koffiebar","Tussen — koffiebar","Moderne koffiebar met schermvullende beeld-hero en overlappende kaarten (vandaag-special, open-status) over de hero-rand — cream × kobalt.","maatwerk","☕","#f7f3ea","#2440e8",["Full-bleed","Dag-special"],"light","horeca"],
+    ["54","54-wijnbar","Decant — natuurwijnbar","Intieme natuurwijnbar met gecentreerde type-hero en volle-breedte banden (licht/donker); wijnkaart per glas en open-status — aubergine, EB Garamond.","maatwerk","🍇","#1f1216","#c2526a",["Banden","Wijnkaart"],"dark","horeca"],
+    ["55","55-fotograaf","Licht — fotografie","Monochroom fotografieportfolio met reuze type-hero en een horizontaal scrollende, toetsenbord-toegankelijke galerij-strip.","maatwerk","📸","#141413","#b5654a",["Horizontale strip","Foto’s"],"light","creatief"],
+    ["56","56-schilder","Laag — schildersbedrijf","Schildersbedrijf met split-hero, side-rail nav en asymmetrisch raster; interactieve kleurkiezer die de kamer mee laat veranderen.","maatwerk","🖌️","#f2efe9","#2f6f6a",["Split-hero","Kleurkiezer"],"light","diensten"],
+    ["57","57-patisserie","Suiker — patisserie","Verfijnde patisserie als bento-raster met echte gebak-foto’s; assortiment, ambacht en taart-bestelformulier — rozig cream, Italiana.","maatwerk","🍰","#fbf3ef","#cf8493",["Bento","Foto’s"],"light","horeca"],
+    ["58","58-reisbureau","Verte — reizen op maat","Boutique-reisbureau met full-bleed bestemmings-hero en bestemmingskaarten (echte foto’s) die over de hero-rand schuiven — groen × terracotta.","maatwerk","🧭","#2f5d50","#c2724a",["Full-bleed","Bestemmingen"],"light","reizen"],
+    ["59","59-kapsalon","Kam — kapsalon","Chique kapsalon, minimaal en gecentreerd met hairline-details; eerlijke prijslijst en boek-een-stoel — off-white × mauve, Jost.","maatwerk","✂️","#f4f1ee","#a4737f",["Minimal","Prijslijst"],"light","diensten"],
+    ["60","60-brouwerij","Schuim — stadsbrouwerij","Stadsbrouwerij met de taplijst als toegankelijke tab-hub (op vat / wisselend / binnenkort, pijltjesnavigatie); proeflokaal en rondleiding — donker × amber.","maatwerk","🍺","#15140f","#c9a227",["Tab-hub","Tap-lijst"],"dark","horeca"],
+    ["61","61-bureau","VOLT — creatief bureau","Neo-brutalistisch bureau met diagonale poster-composities, gekantelde blokken en marquee-ticker — lime × paars × zwart.","grafisch","⚡","#c2f53a","#6b4bff",["Poster","Diagonaal"],"light","creatief"],
+    ["62","62-streetwear","DRIFT — streetwear drop","Streetwear-drop met side-rail nav en horizontaal scrollende lookbook-strip (echte foto’s); limited-edition productgrid — kobalt × hot pink.","grafisch","🧢","#1a32ff","#ff2e88",["Lookbook","Horizontale strip"],"light","mode"],
+    ["63","63-festival","VOLTAGE — festival","Poster-festival met gekantelde diagonale composities; line-up, dag-tabs met pijltjesnavigatie en ticket-tiers — acid-geel × zwart.","grafisch","⚡","#0b0b0b","#e6ff00",["Poster","Dag-tabs"],"dark","evenement"],
+    ["64","64-saas","KERNEL — dev tool","Developer-tool als bento-mozaïek met een live-getypte console-tegel, features en prijzen — donker × cyan.","grafisch","🖥️","#070a0f","#00e5ff",["Bento","Live console"],"dark","software"],
+    ["65","65-podcast","FREQ — podcast","Redactionele podcast met vaste side-rail incl. waveform-mini-speler; afleveringenlijst en makers — oranje × teal × cream.","grafisch","🎙️","#ff5a1f","#0e8c7d",["Side-rail","Waveform"],"light","media"],
+    ["66","66-slink","Slink — cocktailbar","Atmosferische cocktailbar in de Jordaan — donker amber-goud palet, Cormorant Garamond serif en een kaart die wisselt met de seizoenen.","premium","🍸","#080806","#c9903a",["Dark theme","Horeca","Sfeer"],"dark","horeca"],
+    ["67","67-burgerbar","SMASH — burgerbar","Speels-brutalistische burgerbar met utility-bar, split-hero en zigzag-menukaart met echte foodfoto’s; afhaalformulier — ketchup × mosterd.","grafisch","🍔","#ff3b30","#ffc21c",["Zigzag","Foto’s"],"light","horeca"],
+    ["68","68-club","NOCTURN — nachtclub","Nachtclub met full-bleed donkere beeld-hero en agenda-kaarten die over de hero-rand schuiven; tafelreservering — UV-paars × acid-cyaan.","grafisch","🌙","#08060f","#00ffd5",["Full-bleed","Agenda"],"dark","uitgaan"],
+    ["69","69-grip","Grip — boulderhal","Modern indoor klimcentrum in krijtwit met vivid oranje-rood accent — Oswald condensed display, stats-band, prijstabel en FAQ.","premium","🧗","#f4f2ee","#e8421c",["Sport","Pricing","Stats"],"light","sport"],
+    ["70","70-platenzaak","WALS — platenzaak","Retro-platenzaak met side-rail nav, draaiende-vinyl-hero en horizontaal scrollende platenbak met genre-filter — burnt orange × cream.","grafisch","🎵","#ff5e1a","#0b6e5f",["Crate-strip","Genre-filter"],"light","retail"],
+    ["71","71-esports","RESPAWN — esports team","Hoekig esports-team in poster/diagonaal met clip-path en gekantelde blokken; roster met echte speler-portretten, wedstrijden en tryout — navy × neon-groen.","grafisch","🎮","#080c16","#39ff14",["Poster","Roster"],"dark","sport"],
+    ["72","72-dansstudio","TEMPO — dansstudio","Kinetische dansstudio als content-hub met het weekrooster (dag-tabs, pijltjesnavigatie) als kloppend hart; stijlen — zwart × magenta × lime.","grafisch","💃","#0d0d0d","#ff1f8f",["Tab-hub","Weekrooster"],"dark","sport"],
+    ["73","73-coworking","HUB — co-working","Co-working als neo-brutalist bento-raster van ongelijke tegels met echte ruimtefoto’s; voorzieningen, prijzen en rondleiding — cream × chartreuse × kobalt.","grafisch","🧩","#cdff3a","#1f49ff",["Bento","Foto’s"],"light","zakelijk"],
+    ["74","74-aannemer","BETON — aannemer","Industriële aannemer met hazard-utilitybalk, split-hero en zigzag-projecten met echte bouwfoto’s; offerteformulier — safety-geel × zwart.","grafisch","🏗️","#ffd400","#16150f",["Zigzag","Foto’s"],"light","bouw"],
+    ["75","75-pokebar","KOM — poké bar","Poké bar met split-hero (echte bowl-foto) en asymmetrisch raster; interactieve bowl-bouwer met live prijs — fris groen × koraal.","grafisch","🥢","#1fb869","#ff5e4d",["Split-hero","Bowl-bouwer"],"light","horeca"],
+    ["76","76-ijssalon","ROOM — ambachtelijk ijs","Speelse ijssalon met gecentreerde hero en gekleurde volle-breedte banden; smakengrid met echte ijsfoto’s en prijzenband — pastel-bold.","grafisch","🍦","#ff8fbf","#74e0c3",["Banden","Foto’s"],"light","horeca"],
+    ["77","77-drankmerk","BOLT — energiedrank","Energiedrank-merk met full-bleed product-hero en overlappende stat-kaarten; CSS-blik dat live van kleur/smaak wisselt — electric blue × lime.","grafisch","🥤","#0a0e2a","#c6ff2e",["Full-bleed","Kleur-switch"],"dark","product"],
+    ["78","78-literairfestival","WOORD — literair festival","Literair festival als magazine met sticky sectie-index (scroll-spy); asymmetrische redactionele hero, sprekers en programma — cream × diep rood, Fraunces.","grafisch","📖","#f3ead7","#c2241f",["Magazine","Scroll-spy"],"light","evenement"],
+    ["79","79-noot","Noot — muziekschool","Warme muziekschool voor alle leeftijden in crème met indigo — Lora serif, zigzag-aanpaksectie, tarieven en gratis proefles-formulier.","premium","🎹","#f8f5ef","#3c3196",["Muziek","Prijstabel","Warm"],"light","muziek"],
+    ["80","80-escaperoom","ONTSNAP — escape rooms","Gespannen escape rooms in poster/diagonaal met side-rail; aftelklok in de schuine hero-wig en gestaffelde room-strips — bijna-zwart × oranje.","grafisch","🔓","#0c0a0a","#ff6a00",["Poster","Aftelklok"],"dark","uitgaan"],
+    ["81","81-nagelstudio","KROON — nagelstudio","Nagelstudio, minimaal en gecentreerd met hairline-details; echte nail-art galerij en prijslijst met dotted leaders — hot pink × goud.","grafisch","💅","#ff2d87","#e8b14a",["Minimal","Foto’s"],"light","beauty"],
+    ["82","82-gamestudio","PIXELWERK — game studio","Game- &amp; app-studio als bento-portfolio met echte game-art op ongelijke tegels; diensten en projectaanvraag — diep paars × lime.","grafisch","🕹️","#150a2b","#b6ff3d",["Bento","Foto’s"],"dark","software"],
+    ["83","83-hardloopclub","SPRINT — running crew","Energieke running crew met side-rail, outline-type-hero en horizontaal scrollende runs-strip met pace-tags — oranje × beton.","grafisch","🏃","#ff4d00","#d4f23d",["Horizontale strip","Pace-tags"],"light","sport"],
+    ["84","84-zonnepanelen","STROOM — zonnepanelen","Bold-eco zonnepanelen met split-hero en asymmetrisch bento; interactieve besparings-slider die kWh en euro’s live berekent — zon-geel × diep groen.","grafisch","☀️","#0a2e22","#ffd60a",["Split-hero","Bespaar-slider"],"dark","energie"],
+    ["85","85-kunstgalerie","KLEUR — kunstgalerie","Kunstgalerie als magazine met sticky scroll-spy index; uitgelichte expo-opening en exposities met echte kunstwerk-foto’s — bold poster-typografie.","grafisch","🎨","#2347ff","#ff3b30",["Magazine","Foto’s"],"light","cultuur"],
+    ["86","86-folio","FOLIO — redactioneel systeem","Verfijnd Swiss-grid ontwerpsysteem (Instrument Serif): zichtbaar kolommenraster (toets G), scroll-spy index, werk-index en live klok + coördinaat. Inhoud-agnostisch — bruikbaar voor elke site.","editorial","§","#6a8cff","#16161a",["Swiss-grid","Raster-toggle","Scroll-spy"],"light","algemeen"],
+    ["87","87-cantorclin","CANTORCLIN — schoonmaakbedrijf","Fris zakelijk schoonmaakbedrijf in off-white × teal × diep navy: hero met klanttevredenheid-badge, animerende cijfers, diensten- en sectorgrid, duurzaamheidsblok (NJOY/ISO 14001), FAQ-accordeon en offerteformulier met validatie.","premium","💧","#0bb89e","#0e2230",["Zakelijk","Schoonmaak","Offerteformulier"],"light","diensten"],
+    ["88","88-jazzclub","AMBER — jazzclub","Nachtelijk art-deco jazzclub in middernachtblauw × amber-goud × wijnrood: moody hero met live-status, programma met optredens (uitverkocht-badges), ticket-tiers, JS-openingstijden en reserveringsformulier.","grafisch","🎷","#d9a441","#0e1430",["Art-deco","Nachtleven","Programma"],"dark","uitgaan"],
+    ["89","89-boerderij","HET LANGE LAND — boerderijwinkel","Warm rustiek biologische boerderijwinkel in cream × bosgroen × terracotta: Fraunces-serif, seizoensproducten met prijzen, oogstbox-pakketten, openingstijden met vandaag-markering en bestelformulier.","premium","🥕","#5a7d3c","#c2683f",["Organisch","Streekproducten","Oogstbox"],"light","retail"],
+    ["90","90-tandarts","GLIMLACH — tandartspraktijk","Zacht klinische tandartspraktijk in pastel mint × sky-blue × wit: grote ronde hoeken, behandelingengrid, eerste-bezoek-stappen, team, FAQ-accordeon en afspraakformulier met validatie.","premium","🦷","#4fb8c4","#7fd1a8",["Zorg","Pastel","Afspraakformulier"],"light","gezondheid"],
+    ["91","91-surfschool","WESTKUST — surfschool","Vibrant kust-sport surfschool in turquoise × zand × koraal: golvende wave-dividers, fake-live condities-widget (golf/wind/getij), lespakketten per niveau, reviews en boekformulier met datumkeuze.","grafisch","🌊","#0fb6c8","#ff6b4d",["Kust","Wave-dividers","Condities"],"light","sport"],
+    ["92","92-chocolatier","MAISON CACAEU — chocolatier","Luxe verfijnd bonbon-atelier in espresso-bruin × goud × cream: Cormorant-serif, collectie-grid, van-boon-tot-bonbon verhaal, \"stel je eigen doos samen\"-builder met live prijs en bestelformulier.","premium","🍫","#c9a35c","#2a1a12",["Luxe","Ambacht","Doos-builder"],"dark","retail"],
+    ["93","93-izakaya","ENSO — izakaya","Minimalistisch zen izakaya in washi-wit × sumi-inkt × vermiljoen: Shippori Mincho-serif, verticale-tekst accenten, menu met tabs (sushi/ramen/sake), openingstijden en reserveringsformulier.","premium","🍣","#c8362a","#1a1714",["Zen","Wabi-sabi","Menu-tabs"],"light","horeca"],
+    ["94","94-bordspellen","MEEPLE — bordspellencafé","Speels retro-jaren-70 spellokaal in mosterd × teal × tomaat × cream: chunky hard-shadow kaarten, spellencollectie met JS-filter (2 spelers/familie/strategie/party), agenda en reserveerformulier.","grafisch","🎲","#e8a13a","#2b8a86",["Retro","Speels","Spel-filter"],"light","horeca"],
+    ["95","95-juwelier","ATELIER LUME — juwelier","Luchtig minimaal luxe sieraden-atelier in gebroken wit × blush × dun goud: fijne Cormorant-serif, collectie-grid met prijzen vanaf, op-maat verhaal, verlovingsringen en afspraakformulier.","premium","💍","#c8a96a","#f6f1ea",["Minimaal","Luxe","Op-maat"],"light","retail"],
+    ["96","96-bergsport","NOORDWAND — bergsport","Rauw-technisch outdoor- & bergsportmerk in leisteen × bosgroen × signaaloranje: topografische hoogtelijnen, Oswald-koppen, uitrusting-grid, tochten met hoogtemeters/zwaarte en inschrijfformulier.","grafisch","⛰️","#e8671c","#2f3a35",["Outdoor","Topografisch","Tochten"],"dark","retail"],
+    ["97","97-kinderopvang","PLUK — kinderopvang","Vrolijk candy kinderdagverblijf in koraal × geel × groen × lucht-blauw op cream: blob-vormen, golf-scheidingen, kleur-gecodeerde groepen, dagritme-tijdlijn, tarieven-info en rondleidingsformulier.","grafisch","🧸","#ff7a59","#ffd23f",["Candy","Speels","Tijdlijn"],"light","kinderopvang"],
+    ["98","98-optiek","VIZIER — optiek","Strak modern fashion-grafisch brillenboutique in wit × zwart × vivid kobalt: bold Archivo-display, filterbare monturen-collectie (rond/hoekig/zonnebril) met live count, oogmeting-service en afspraakformulier.","grafisch","👓","#1f4fff","#101012",["Fashion","Grafisch","Collectie-filter"],"light","retail"],
+    ["99","99-pizzeria","FORNO VESUVIO — pizzeria","Warm rustiek Napolitaanse houtoven-pizzeria in cream × tomaatrood × basilicum: Fraunces-italic koppen, menukaart met tabs, houtoven-verhaal, openingstijden met vandaag-markering en reserveerformulier.","premium","🍕","#c8331f","#3f6b32",["Italiaans","Menu-tabs","Trattoria"],"light","horeca"],
+    ["100","100-filmhuis","DE LICHTBAK — filmhuis","Cinematisch poster-editorial arthouse filmhuis in antraciet × ivoor × marigold: Archivo Black/Bebas posterkoppen, filmkorrel, programma met speeltijden + genre-filter, lidmaatschap en reserveerformulier.","premium","🎬","#e8b53a","#141210",["Cinema","Programma","Poster"],"dark","cultuur"],
+    ["101","101-uitvaart","LINDE — uitvaartbegeleiding","Serene, met de hand geschreven uitvaartonderneming in warm greige × salie: Cormorant-serif, veel rust en wit, ingehouden fade-ins, een permanente \"dag en nacht bereikbaar\"-band en een kalme kostenindicatie i.p.v. prijslijst.","maatwerk","🕊️","#f3f1ea","#6f7d68",["Sereen","Dag-en-nacht","Hand-made"],"light","uitvaart"],
+    ["102","102-fysio","BALANS — fysiotherapie","Frisse, met de hand gebouwde fysiotherapiepraktijk in mint-wit × teal × koraal: Outfit-koppen, interactieve klacht-kiezer die de juiste behandeling toont, live open-status uit de openingstijden en online afspraakformulier.","maatwerk","💪","#f3f8f9","#1f8fa3",["Klacht-kiezer","Open-status","Hand-made"],"light","gezondheid"],
+    ["103","103-notaris","MERIDIAAN — notarissen","Klassiek-gezaghebbend notariskantoor in ivoor × oxblood (bewust géén navy/goud): fijne Cormorant-serif, hairline-regels, een \"kies uw situatie\"-keuzehulp naar het juiste rechtsgebied, transparante tarieven en intakeformulier.","maatwerk","📜","#f3f0ea","#7b2f33",["Kies-situatie","Akten","Hand-made"],"light","juridisch"],
+    ["104","104-theater","DE REGENTES — theater & podium","Dramatisch poster-editorial stadstheater in diep plum × spotlight-koraal × goud: Fraunces-display, filmkorrel, seizoensprogramma met genre-filter (toneel/dans/muziek/comedy) + uitverkocht-badges, kassa-status en kaartreservering.","maatwerk","🎭","#e8543f","#17121c",["Genre-filter","Agenda","Hand-made"],"dark","cultuur"],
+    ["105","105-halation","HALATION | spatial light atelier","Cinematisch donker lichtatelier in grafiet x koud mint: Syne-display, scene-console met drie lichtmodi, hover-preview voor diensten, editoriale case-sectie en een strakke briefing-form.","signature","ðŸ’¡","#79f0d6","#0d1015",["Scene console","Lichtatelier","Signature"],"dark","interieur"],
+    ["106","106-bassin","BASSIN | stedelijk badhuis","Licht en architecturaal badhuis in koel wit x kobalt: Sora-display, ritueel-slider met drie tempo's, ruimtemozaiek en een heldere proposal-flow voor nieuwe locaties.","signature","B","#eff3f8","#2d57ff",["Ritueel-slider","Badhuis","Signature"],"light","wellness"],
+    ["107","107-norden","NORDEN Advisory | modern adviesbureau","Strak modern adviesbureau in off-white x graphite x diep groen: full-bleed fotografie, sticky aanpak, praktische project-fit module, case-rows en een helder contactformulier.","signature","N","#f5f7f8","#1f6f4a",["Project-fit","Zakelijk","Signature"],"light+dark","zakelijk"],
+    ["108","108-aurelia","AURELIA Systems | AI product studio","High-end dark AI-productstudio in off-black x signal-lime: canvas-hero, interactieve Signal Atlas, hardware/glass layout, case-stack en premium briefingflow.","signature","A","#080a09","#d7f76d",["Signal Atlas","Canvas","Masterpiece"],"dark","tech"],
+    ["109","109-verso","Verso","Narrative-analytics landing met een scroll-gekoppeld \"data wordt tekst\"-moment: metrics lossen woord-voor-woord op in een geschreven briefing.","signature","📝","#6260ff","#e4e4ff",[],"light","tech"],
+    ["110","110-kindred","Kindred - relatie-companion","Warm-editoriale SaaS-landing in royal blue x powder blush: levende warmtekaart waar relaties afkoelen en via een zacht zetje weer opwarmen.","signature","K","#3447aa","#fbeaeb",["Warmtekaart","Relaties","Signature"],"light","tech"],
+    ["111","111-tessera","Tessera - tegelatelier","Keramisch wandatelier met een interactieve mozaiekwand: kies ruimte, patroon en palet en zie direct een proefvlak ontstaan.","signature","T","#164f63","#e8a928",["Mozaiekwand","Interieur","Signature"],"light","interieur"],
+    ["112","112-karterij","Karterij Noord - routeatelier","Kaartenwinkel met interactief topografisch routepaneel: kies terrein, tempo en kaartstijl en zie de route direct mee veranderen.","signature","K","#214f3b","#c86735",["Routekaart","Reizen","Signature"],"light","reizen"],
+    ["113","113-metselaar","Arends — metsel- & timmerwerk","Rood-wit thema voor een metselaar & timmerman: 6 diensten, projectengrid, werkwijze en contactformulier.","maatwerk","🧱","#b91c1c","#7f1d1d",["Bouw","Maatwerk","Light"],"light","bouw"],
+    ["114","114-aurum","Aurum — premium Shopify-thema","Direct importeerbaar Shopify-thema in zwart × goud (#C89B3C): nette hero, uitgelichte producten, atelier-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🛒","#C89B3C","#0A0A0A",["Shopify","Webshop","Premium"],"dark","retail","downloads/aurum-shopify-theme.zip"],
+    ["115","115-velours","Velours — mode Shopify-thema","Direct importeerbaar Shopify mode-thema in ink × goud (#C89B3C): hero, uitgelichte stuks, atelier-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🧥","#C89B3C","#16131B",["Shopify","Webshop","Mode"],"dark","retail","downloads/velours-shopify-theme.zip"],
+    ["116","116-orfevre","Orfèvre — sieraden Shopify-thema","Direct importeerbaar Shopify sieraden-thema in ivoor × goud (#B8902E): hero, uitgelichte stukken, atelier-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","💍","#B8902E","#FAF6EF",["Shopify","Webshop","Sieraden"],"light","retail","downloads/orfevre-shopify-theme.zip"],
+    ["117","117-voltage","Voltage — elektronica Shopify-thema","Direct importeerbaar Shopify elektronica-thema in zwart × goud (#D4A23A): hero, uitgelichte producten, lab-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🎧","#D4A23A","#0C0E13",["Shopify","Webshop","Elektronica"],"dark","retail","downloads/voltage-shopify-theme.zip"],
+    ["118","118-cascara","Cascara — koffie Shopify-thema","Direct importeerbaar Shopify koffie-thema in espresso × goud (#C89B3C): hero, uitgelichte bonen, branderij-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","☕","#C89B3C","#1B130C",["Shopify","Webshop","Koffie"],"dark","retail","downloads/cascara-shopify-theme.zip"],
+    ["119","119-lumiere","Lumière — beauty Shopify-thema","Direct importeerbaar Shopify beauty-thema in blush × goud (#C0922F): hero, uitgelichte producten, lab-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","✨","#C0922F","#FCF5F3",["Shopify","Webshop","Beauty"],"light","retail","downloads/lumiere-shopify-theme.zip"],
+    ["120","120-nebula","Nebula — SaaS-platform","Futuristisch SaaS-platform in ruimteblauw × violet × cyaan: glasmorfe kaarten, aurora-gradients, een sterrenveld, feature-bento, prijstabel en FAQ.","signature","🌌","#7C5CFF","#0A0A18",["SaaS","Glass","Signature"],"dark","tech"],
+    ["121","121-terra","Terra — biologische boerderijwinkel","Warme biologische boerderijwinkel in crème × bosgroen × klei: aardse editorial-look, seizoensoogst-grid met prijzen, een 'van het land'-verhaal en nieuwsbrief.","premium","🌾","#4B6B3C","#C2703D",["Eco","Editorial","Premium"],"light","retail"],
+    ["122","122-pulse","Pulse — elektronisch muziekfestival","Neo-brutalist elektronisch festival in zwart × acid-groen × magenta: oversized type, scrollende tickers, line-up-grid en hard-shadow ticketkaarten.","grafisch","🎛️","#C6FF00","#FF2E92",["Festival","Grafisch","Brutalist"],"dark","muziek"],
+    ["123","123-atrium","Atrium — architectuur & interieur","Verfijnd Swiss-grid architectuurbureau in wit × zwart × terracotta: zichtbaar raster, hairlines, oversized sectienummers en projectenindex.","editorial","🏛️","#C2410C","#111111",["Swiss","Editorial","Grid"],"light","interieur"],
+    ["124","124-maree","Marée — kustrestaurant & oesterbar","Sfeervol kustrestaurant & oesterbar in zeegroen × koraal × zand: fotografische hero, dagverse menukaart, getij-detail, galerij en reservering.","maatwerk","🦪","#FF6B5C","#0C2A33",["Kust","Horeca","Maatwerk"],"dark","horeca"],
+    ["125","125-verdure","Verdure — planten Shopify-thema","Importeerbaar Shopify plantenthema in crème × bosgroen: botanische hero, plantengrid, kwekerij-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🪴","#2F6B4F","#F4F1E8",["Shopify","Webshop","Planten"],"light","retail","downloads/verdure-shopify-theme.zip"],
+    ["126","126-kick","Kick — sneakers Shopify-thema","Importeerbaar Shopify sneaker/streetwear-thema in zwart × oranje: bold hero, product-slabs, drop-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","👟","#FF5A1F","#0E0E0E",["Shopify","Webshop","Streetwear"],"dark","retail","downloads/kick-shopify-theme.zip"],
+    ["127","127-marginalia","Marginalia — boeken Shopify-thema","Importeerbaar Shopify boekhandel-thema in papier × oxblood: literaire hero, aanrader-grid, winkel-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","📚","#7A1F2B","#F6EFE2",["Shopify","Webshop","Boeken"],"light","retail","downloads/marginalia-shopify-theme.zip"],
+    ["128","128-noir","Noir — parfum Shopify-thema","Importeerbaar Shopify parfum-thema in monochroom zwart-wit: minimalistische hero, productsilhouetten, huis-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🖤","#FFFFFF","#0B0B0B",["Shopify","Webshop","Parfum"],"dark","retail","downloads/noir-shopify-theme.zip"],
+    ["129","129-dapper","Dapper — speelgoed Shopify-thema","Importeerbaar Shopify speelgoed-thema in vrolijke kleuren: speelse hero, speelgoed-grid met leeftijdsbadges, atelier-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🧸","#FF4D6D","#FFF8EE",["Shopify","Webshop","Speelgoed"],"light","retail","downloads/dapper-shopify-theme.zip"],
+    ["130","130-vigne","Vigne — wijn Shopify-thema","Importeerbaar Shopify wijn-thema in bordeaux × crème: sfeervolle hero, flessen-grid met proefnotities, kelder-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🍷","#C2455C","#1A0E12",["Shopify","Webshop","Wijn"],"dark","retail","downloads/vigne-shopify-theme.zip"],
+    ["131","131-velocity","Velocity — fietsen Shopify-thema","Importeerbaar Shopify fietsen-thema in leisteen × signaalgeel: technische hero, fiets-grid met specs, werkplaats-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🚲","#1F2A33","#F2F4F5",["Shopify","Webshop","Fietsen"],"light","retail","downloads/velocity-shopify-theme.zip"],
+    ["132","132-klei","Klei — keramiek Shopify-thema","Importeerbaar Shopify keramiek-thema in klei × terracotta: tactiele hero, servies-grid, atelier-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🏺","#B5562E","#EFE9DF",["Shopify","Webshop","Keramiek"],"light","retail","downloads/klei-shopify-theme.zip"],
+    ["133","133-groove","Groove — audio Shopify-thema","Importeerbaar Shopify audio/vinyl-thema in charcoal × warm oranje: retro hero, gear-grid met specs, winkel-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🎵","#E07A3A","#161210",["Shopify","Webshop","Audio"],"dark","retail","downloads/groove-shopify-theme.zip"],
+    ["134","134-pigment","Pigment — kunst Shopify-thema","Importeerbaar Shopify kunstprint-thema in galerie-wit × kobalt: beeldgerichte hero, print-grid met museum-labels, galerie-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🖼️","#2A4BE0","#FFFFFF",["Shopify","Webshop","Kunst"],"light","retail","downloads/pigment-shopify-theme.zip"],
+    ["135","135-markt","Markt — marktplaats Shopify-thema","Importeerbaar Shopify marktplaats-thema (bol.com-stijl) in blauw-wit: grote zoekbalk, categorietegels, deal-banner, dichte productrijen met sterren en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🛍️","#2864F0","#F4F6FB",["Shopify","Webshop","Marktplaats"],"light","retail","downloads/markt-shopify-theme.zip"],
+    ["136","136-bazaar","Bazaar — marktplaats Shopify-thema","Importeerbaar Shopify marktplaats-thema in amber × teal: categorie-bubbels, marktdag-deals, levendige productrijen met ratings en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🏬","#D2691E","#FBF4EA",["Shopify","Webshop","Marktplaats"],"light","retail","downloads/bazaar-shopify-theme.zip"],
+    ["137","137-hyper","Hyper — marktplaats Shopify-thema","Importeerbaar Shopify marktplaats-thema in zwart × neon: countdown-dealbanner, dichte dealgrid met kortingsbadges, categorieën en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","⚡","#36E27B","#0D1117",["Shopify","Webshop","Marktplaats"],"dark","retail","downloads/hyper-shopify-theme.zip"],
+    ["138","138-plaza","Plaza — marktplaats Shopify-thema","Importeerbaar Shopify marktplaats-thema in crème × emerald: gecureerde afdelingen, redactionele banners, dichte productrijen en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🏛️","#0E7A5F","#F3F1EC",["Shopify","Webshop","Marktplaats"],"light","retail","downloads/plaza-shopify-theme.zip"],
+    ["139","139-snel","Snel — marktplaats Shopify-thema","Importeerbaar Shopify marktplaats-thema in wit × pink: grote bezorgbelofte, categorie-bubbels, punchy dealgrid en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🛵","#FF2D6E","#FFFFFF",["Shopify","Webshop","Marktplaats"],"light","retail","downloads/snel-shopify-theme.zip"],
+    ["140","140-atlas","Atlas — outdoor Shopify-thema","Importeerbaar Shopify outdoor-thema in steen × rust-oranje: robuuste hero, uitrusting-grid, veld-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🏔️","#C75B27","#F1EFE8",["Shopify","Webshop","Outdoor"],"light","retail","downloads/atlas-shopify-theme.zip"],
+    ["141","141-muse","Muse — kunstbenodigdheden Shopify-thema","Importeerbaar Shopify kunstbenodigdheden-thema in wit × violet: kleurrijke hero, materiaal-grid, atelier-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🎨","#5B3FD6","#FAF8F4",["Shopify","Webshop","Creatief"],"light","retail","downloads/muse-shopify-theme.zip"],
+    ["142","142-petit","Petit — baby Shopify-thema","Importeerbaar Shopify baby-thema in crème × salie: zachte hero, kinderkamer-grid, belofte-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🍼","#8FA67E","#F6F2EC",["Shopify","Webshop","Baby"],"light","retail","downloads/petit-shopify-theme.zip"],
+    ["143","143-forge","Forge — gereedschap Shopify-thema","Importeerbaar Shopify gereedschap-thema in staalgrijs × oranje: industriële hero, gereedschap-grid met specs, werkplaats-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🔧","#FF6A00","#14161A",["Shopify","Webshop","Gereedschap"],"dark","retail","downloads/forge-shopify-theme.zip"],
+    ["144","144-pelt","Pelt — lederwaren Shopify-thema","Importeerbaar Shopify lederwaren-thema in crème × cognac: warme hero, tassen-grid, atelier-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","👜","#9C5A2C","#F4EEE3",["Shopify","Webshop","Lederwaren"],"light","retail","downloads/pelt-shopify-theme.zip"],
+    ["145","145-bloom","Bloom — bloemen Shopify-thema","Importeerbaar Shopify bloemist-thema in blush × groen: botanische hero, boeketten-grid, winkel-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🌷","#2F7D55","#FBF4F3",["Shopify","Webshop","Bloemen"],"light","retail","downloads/bloom-shopify-theme.zip"],
+    ["146","146-nimbus","Nimbus — beddengoed Shopify-thema","Importeerbaar Shopify beddengoed-thema in stoffig blauw × crème: rustige hero, textiel-grid, belofte-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🛏️","#5C7E9E","#EEF1F4",["Shopify","Webshop","Wonen"],"light","retail","downloads/nimbus-shopify-theme.zip"],
+    ["147","147-cru","Cru — bier Shopify-thema","Importeerbaar Shopify craft-bier-thema in charcoal × amber: grafische hero, bieren-grid met ABV/IBU, brouwerij-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🍺","#E0A02A","#161210",["Shopify","Webshop","Bier"],"dark","retail","downloads/cru-shopify-theme.zip"],
+    ["148","148-pixl","Pixl — gaming Shopify-thema","Importeerbaar Shopify gaming-thema in zwart × neon-paars: cyber hero, gear-grid met specs, lab-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🎮","#A855F7","#0B0A14",["Shopify","Webshop","Gaming"],"dark","retail","downloads/pixl-shopify-theme.zip"],
+    ["149","149-roots","Roots — zero-waste Shopify-thema","Importeerbaar Shopify zero-waste-thema in kraft × mosgroen: eerlijke hero, navul-grid, missie-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","♻️","#4E6B3A","#F2EEE3",["Shopify","Webshop","Zero-waste"],"light","retail","downloads/roots-shopify-theme.zip"],
+    ["150","150-lumen","Lumen — verlichting Shopify-thema","Importeerbaar Shopify verlichting-thema in donker × warm goud: sfeervolle hero, lampen-grid, showroom-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","💡","#E8B549","#15130F",["Shopify","Webshop","Verlichting"],"dark","retail","downloads/lumen-shopify-theme.zip"],
+    ["151","151-stride","Stride — hardloop Shopify-thema","Importeerbaar Shopify hardloop-thema in donker × electric-blauw: dynamische hero, gear-grid, lab-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🏃","#1E6BFF","#0C1116",["Shopify","Webshop","Sport"],"dark","retail","downloads/stride-shopify-theme.zip"],
+    ["152","152-maison","Maison — wonen Shopify-thema","Importeerbaar Shopify interieur-thema in crème × rust: redactionele hero, woon-grid, selectie-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🛋️","#B0563D","#F1ECE5",["Shopify","Webshop","Interieur"],"light","retail","downloads/maison-shopify-theme.zip"],
+    ["153","153-botanica","Botanica — kruiden-apotheek Shopify-thema","Importeerbaar Shopify apotheek-thema in salie × herb-groen: botanische hero, remedie-grid, apotheek-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🌿","#3E6B43","#EEF0E6",["Shopify","Webshop","Apotheek"],"light","retail","downloads/botanica-shopify-theme.zip"],
+    ["154","154-pawmart","Pawmart — dierenwinkel Shopify-thema","Importeerbaar Shopify dierenwinkel-thema in mint × teal: vrolijke hero, huisdier-grid, belofte-sectie, nieuwsbrief en footer. Online Store 2.0 (Liquid), upload-klare zip.","premium","🐾","#1FA29B","#F0F7F6",["Shopify","Webshop","Dieren"],"light","retail","downloads/pawmart-shopify-theme.zip"],
+    ["155","155-linea","Linea — concept-store Shopify-thema","Editorial, strak en premium: papier × inkt met haarlijn-grid, hoog-contrast Fraunces-serif en mono labels. Split-hero, gestaggerde productgrid en lookbook. Importeerbaar Online Store 2.0-thema (Liquid).","premium","✦","#1A1714","#9A3B2C",["Shopify","Webshop","Editorial"],"light","retail","downloads/linea-shopify-theme.zip"],
+    ["156","156-vesper","Vesper — luxe couture-huis Shopify-thema","After-dark luxe: ink × champagne-goud, didone Cormorant Garamond en een luminous spotlight-hero. Gilded productgrid, atelier en collecties-lookbook. Importeerbaar Online Store 2.0-thema (Liquid).","premium","🕯️","#0E0D10","#C9A24B",["Shopify","Webshop","Luxe"],"dark","retail","downloads/vesper-shopify-theme.zip"],
+    ["157","157-seraphine","Séraphine — couture-atelier Shopify-thema","Quiet luxury: warm bone × diep smaragd met Marcellus-serif en een asymmetrische magazine-hero. Gestaggerde collectie-grid, savoir-faire en wardrobe-lookbook. Importeerbaar Online Store 2.0-thema (Liquid).","premium","🧵","#1C2420","#1F5641",["Shopify","Webshop","Mode"],"light","retail","downloads/seraphine-shopify-theme.zip"],
+    ["158","158-eclat","Éclat — design-concept-store Shopify-thema","Design-forward: gallery-wit × electric ultramarijn met Space Grotesk en een oversized-type hero. Kinetische marquee, horizontale drop-strip en vier-koloms productgrid. Importeerbaar Online Store 2.0-thema (Liquid).","premium","⚡","#0B0B0C","#1F2AFF",["Shopify","Webshop","Concept-store"],"light","retail","downloads/eclat-shopify-theme.zip"],
+    ["159","159-schriekenhol","Schriek & Hol — grondwerk & recycling","Veluws grond-, sloop- en recyclingbedrijf: live open-status, interactieve containerkiezer en zelftekenende recyclingketen.","maatwerk","🚜","#2f6e3f","#171a16",["Bouw","Maatwerk","Light"],"light","bouw"],
+    ["160","160-waarom","Waarom — strategisch adviseur","Persoonlijke merk-site rond de Golden Circle: een interactieve canvas-cirkel (wat/hoe/waarom) die met de scroll meebeweegt, plus volledige NL/EN-taalwissel.","signature","◎","#0b0d16","#e9b44c",["Interactief","Canvas","Tweetalig"],"dark","advies"],
+    ["161","161-klaarte","Klaarte — merkstrateeg","Licht-redactionele Golden Circle-site: verfijnde canvas-cirkel met dunne inkt/goud-lijnen, warm papier en subtiel goud. Volledige NL/EN-taalwissel.","signature","◔","#f5f0e6","#a97f28",["Interactief","Canvas","Tweetalig"],"light","advies"],
+    ["162","162-kern","Kern — strateeg & merkbouwer","Bold-grafische Golden Circle-site: platte dikke canvas-ringen, crème + hard-zwart met gouden accentblokken, marquee-ticker en hard-shadow kaarten. Volledige NL/EN-taalwissel.","signature","◉","#141009","#e3a52b",["Interactief","Canvas","Bold"],"light","advies"],
+    ["163","163-essentie","Essentie — puur inhoud","Content-first leespagina: geen canvas of graphics, alleen mooie typografie. De Golden Circle als tekst, Spectral-serif, hairline-regels en subtiel goud. Volledige NL/EN-taalwissel.","editorial","¶","#faf8f2","#9a7b2e",["Redactioneel","Content-first","Tweetalig"],"light","advies"],
+    ["164","164-doen","Doen — persoonlijke business-site","CV-stramien mét een verhaal: hero-band, sticky sidebar, ervaring-tijdlijn met VERKOCHT-badges en een scroll-gestuurde Golden Circle-reis in tien stappen. Actieknoppen-contact en volledige NL/EN-taalwissel.","maatwerk","→","#175457","#c2410c",["Persoonlijk","CV + why-reis","Tweetalig"],"light","persoonlijk"]
+  ];
+  /* @gallery:end */
+
+  /* ---- stat-pills in hero ---- */
+  var counts = {};
+  T.forEach(function (r) { counts[r[4]] = (counts[r[4]] || 0) + 1; });
+  var pillsEl = doc.getElementById('pills');
+  if (pillsEl) {
+    var tagCount = function (name) { return T.filter(function (r) { return (r[8] || []).some(function (t) { return String(t).toLowerCase() === name; }); }).length; };
+    var stats = [
+      { c: 'var(--teal)', n: T.length, label: 'templates' },
+      { c: 'var(--blue)', n: tagCount('shopify'), label: 'Shopify-ready' },
+      { c: 'var(--violet)', n: tagCount('canvas'), label: 'met live canvas' },
+      { c: 'var(--gold)', n: 0, label: 'dependencies' }
+    ];
+    stats.forEach(function (s) {
+      var p = doc.createElement('span'); p.className = 'pill';
+      p.innerHTML = '<span class="swatch" style="background:' + s.c + '"></span><b>' + s.n + '</b> ' + s.label;
+      pillsEl.appendChild(p);
+    });
+  }
+
+  /* ---- kaarten renderen ---- */
+  var grid = doc.getElementById('grid');
+  var favSlugs = new Set();
+  try { (JSON.parse(localStorage.getItem('bron-favs') || '[]') || []).forEach(function(s){ if(s){ favSlugs.add(s); } }); } catch(e){}
+  /* recept-gebaseerde templates kunnen live in de Studio gepersonaliseerd worden */
+  var RECIPE_SLUGS = ['25-makelaar','26-helder','27-nocturne','28-atlas','29-noorderlicht','30-vinyl','31-arcade','32-kwekerij','33-keramiek','34-parfum','35-data','36-tattoo','37-getij','38-lab','66-slink','69-grip','79-noot'];
+  var arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  T.forEach(function (r) {
+    var num = r[0], slug = r[1], title = r[2], desc = r[3], tier = r[4], emoji = r[5], g1 = r[6], g2 = r[7], tags = r[8] || [], scheme = r[9] || 'dark', sector = r[10] || 'algemeen';
+    var dlHref = r[11] || ('downloads/' + slug + '.zip');
+    var wide = tier === 'flagship';
+    var href = 'templates/' + slug + '/index.html';
+    var card = doc.createElement('article');
+    card.className = 'card reveal' + (wide ? ' card--wide' : '');
+    card.style.setProperty('--tier-c', TIERS[tier].color);
+    card.setAttribute('data-tier', tier);
+    card.setAttribute('data-scheme', scheme);
+    card.setAttribute('data-sector', sector);
+    card.setAttribute('data-id', String(parseInt(num, 10)));
+    card.setAttribute('data-title', title.toLowerCase());
+    card.setAttribute('data-href', href);
+    card.setAttribute('data-dl', dlHref);
+    card.setAttribute('data-text', (title + ' ' + desc + ' ' + TIERS[tier].label + ' ' + sector + ' ' + tags.join(' ')).toLowerCase());
+    card.setAttribute('data-tags', tags.map(function (t) { return t.toLowerCase(); }).join('|'));
+    card.setAttribute('data-slug', slug);
+    card.setAttribute('data-ntags', String(tags.length));
+    card.setAttribute('data-fav', favSlugs.has(slug) ? '1' : '0');
+    var isShopify = tags.map(function (t) { return String(t).toLowerCase(); }).indexOf('shopify') !== -1;
+    card.setAttribute('data-shopify', isShopify ? '1' : '0');
+    var tagHtml = tags.length ? '<div class="tags">' + tags.map(function (t) { return '<button type="button" class="tag" data-tag="' + esc(t.toLowerCase()) + '" aria-pressed="false" aria-label="Filter op ' + esc(t) + '">' + t + '</button>'; }).join('') + '</div>' : '';
+    var studioHtml = RECIPE_SLUGS.indexOf(slug) !== -1 ? '<a class="studio-link" href="studio.html?t=' + slug + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M11 2.5 13.5 5 6 12.5 3 13l.5-3z"/></svg>Personaliseer in Studio</a>' : '';
+    card.innerHTML =
+      '<div class="thumb" style="--g1:' + g1 + ';--g2:' + g2 + '">' +
+        '<img class="shot" loading="lazy" decoding="async" width="760" height="475" alt="Voorbeeldweergave van ' + esc(title) + '" src="previews/' + slug + '.jpg">' +
+        '<span class="num">' + num + '</span>' +
+        '<span class="badge" style="--bc:' + TIERS[tier].color + '">' + TIERS[tier].label + '</span>' +
+        '<span class="emoji">' + emoji + '</span>' +
+        '<button type="button" class="fav-btn' + (favSlugs.has(slug) ? ' is-fav' : '') + '" aria-pressed="' + (favSlugs.has(slug) ? 'true' : 'false') + '" aria-label="' + (favSlugs.has(slug) ? 'Verwijder uit' : 'Voeg toe aan') + ' favorieten">' +
+          '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 13.5S1.5 9.5 1.5 5.5a3 3 0 0 1 6-1.2 3 3 0 0 1 6 1.2c0 4-6.5 8-6.5 8z"/></svg>' +
+        '</button>' +
+        '<a class="dl" href="' + dlHref + '" download aria-label="Download ' + esc(title) + ' als zip" title="Download als zip">' +
+          '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10"/></svg>' +
+        '</a>' +
+        '<button type="button" class="preview-btn" data-preview aria-label="Bekijk een live preview van ' + esc(title) + '" title="Live preview">' +
+          '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8s2.5-4.7 7-4.7S15 8 15 8s-2.5 4.7-7 4.7S1 8 1 8z"/><circle cx="8" cy="8" r="2"/></svg>' +
+        '</button>' +
+        (RECIPE_SLUGS.indexOf(slug) !== -1 ?
+          '<a class="edit" href="studio.html?t=' + slug + '" aria-label="Personaliseer ' + esc(title) + ' in de Studio" title="Personaliseer in Studio">' +
+          '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 2.5 13.5 5 6 12.5 3 13l.5-3z"/></svg>' +
+          '</a>' : '') +
+      '</div>' +
+      '<div class="body">' +
+        '<h3>' + title + '</h3>' +
+        '<p>' + desc + '</p>' +
+        tagHtml +
+        studioHtml +
+        '<span class="go">Bekijk template ' + arrow + '</span>' +
+        '<a class="card-link" href="' + href + '" target="_blank" rel="noopener" aria-label="Bekijk template: ' + esc(title) + '">Bekijk ' + title + '</a>' +
+      '</div>';
+    var shot = card.querySelector('.shot');
+    if (shot) {
+      shot.addEventListener('load', function () { shot.classList.add('loaded'); var t = card.querySelector('.thumb'); if (t) { t.classList.add('has-shot'); } });
+      shot.addEventListener('error', function () { if (shot.parentNode) { shot.parentNode.removeChild(shot); } });
+    }
+    grid.appendChild(card);
+  });
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+  /* ---- filter-chips ---- */
+  var chipsEl = doc.getElementById('chips');
+  var chipDefs = [{ key: 'alle', label: 'Alle', color: 'var(--violet)', fg: '#0a0a12', n: T.length }];
+  Object.keys(TIERS).forEach(function (k) { if (counts[k]) { chipDefs.push({ key: k, label: TIERS[k].label, color: TIERS[k].color, fg: TIERS[k].fg, n: counts[k] }); } });
+  var shopifyCount = T.filter(function (r) { return (r[8] || []).some(function (t) { return String(t).toLowerCase() === 'shopify'; }); }).length;
+  chipDefs.splice(1, 0, { key: 'shopify', label: 'Shopify-ready', color: '#C89B3C', fg: '#0a0a12', n: shopifyCount, isShopify: true });
+  chipDefs.push({ key: 'fav', label: 'Favorieten', color: 'var(--pink)', fg: '#0a0a12', n: favSlugs.size, isFav: true });
+  chipDefs.forEach(function (c, i) {
+    var b = doc.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.setAttribute('data-tier', c.key);
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.style.setProperty('--c', c.color);
+    if (c.fg) { b.style.setProperty('--fg', c.fg); }
+    if (c.isFav) {
+      b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" style="width:11px;height:11px;margin-right:.25rem;vertical-align:-.1em" aria-hidden="true"><path d="M8 13.5S1.5 9.5 1.5 5.5a3 3 0 0 1 6-1.2 3 3 0 0 1 6 1.2c0 4-6.5 8-6.5 8z"/></svg>' + c.label + ' <span class="n">' + c.n + '</span>';
+    } else if (c.isShopify) {
+      b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="width:11px;height:11px;margin-right:.3rem;vertical-align:-.1em" aria-hidden="true"><path d="M3.2 5h9.6l-.75 8.1a1 1 0 0 1-1 .9H4.95a1 1 0 0 1-1-.9L3.2 5z"/><path d="M5.6 5V3.9a2.4 2.4 0 0 1 4.8 0V5"/></svg>' + c.label + ' <span class="n">' + c.n + '</span>';
+    } else {
+      b.innerHTML = '<span class="swatch" aria-hidden="true"></span>' + c.label + ' <span class="n">' + c.n + '</span>';
+    }
+    chipsEl.appendChild(b);
+  });
+  var chips = Array.prototype.slice.call(chipsEl.querySelectorAll('.chip'));
+
+  /* ---- feature-chips (data-gedreven uit de tags) ---- */
+  var tagCounts = {};
+  T.forEach(function (r) { (r[8] || []).forEach(function (t) { var k = t.toLowerCase(); if (!tagCounts[k]) { tagCounts[k] = { label: t, n: 0 }; } tagCounts[k].n++; }); });
+  var FEATURE_MIN = 4; /* alleen tags die op ≥4 templates voorkomen worden een facet */
+  var featureDefs = Object.keys(tagCounts)
+    .filter(function (k) { return tagCounts[k].n >= FEATURE_MIN; })
+    .sort(function (a, b) { return tagCounts[b].n - tagCounts[a].n || (tagCounts[a].label < tagCounts[b].label ? -1 : 1); });
+  var featureChipsEl = doc.getElementById('featureChips');
+  var featuresRow = doc.getElementById('featuresRow');
+  var featureChips = [];
+  if (featureChipsEl && featureDefs.length) {
+    if (featuresRow) { featuresRow.hidden = false; }
+    featureDefs.forEach(function (k) {
+      var b = doc.createElement('button');
+      b.className = 'chip chip--feature'; b.type = 'button';
+      b.setAttribute('data-tag', k);
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = tagCounts[k].label + ' <span class="n">' + tagCounts[k].n + '</span>';
+      featureChipsEl.appendChild(b);
+      featureChips.push(b);
+    });
+  }
+
+  /* ---- sector-dropdown + sorteer + sfeer-segment ---- */
+  var sectorSel = doc.getElementById('sectorSel');
+  var sortSel = doc.getElementById('sortSel');
+  var schemeBtns = Array.prototype.slice.call(doc.querySelectorAll('#schemeSeg .seg-btn'));
+  var sectorCounts = {};
+  T.forEach(function (r) { var s = r[10] || 'algemeen'; sectorCounts[s] = (sectorCounts[s] || 0) + 1; });
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  if (sectorSel) {
+    var optAll = doc.createElement('option'); optAll.value = 'alle'; optAll.textContent = 'Alle sectoren (' + T.length + ')'; sectorSel.appendChild(optAll);
+    Object.keys(sectorCounts).sort().forEach(function (s) {
+      var o = doc.createElement('option'); o.value = s; o.textContent = cap(s) + ' (' + sectorCounts[s] + ')'; sectorSel.appendChild(o);
+    });
+  }
+
+  /* ---- filteren ---- */
+  var state = { tier: 'alle', tags: [], q: '', scheme: 'alle', sector: 'alle', sort: 'num' };
+  var search = doc.getElementById('search');
+  var resultCount = doc.getElementById('resultCount');
+  var resultTitle = doc.getElementById('resultTitle');
+  var resultTotal = doc.getElementById('resultTotal');
+  var emptyEl = doc.getElementById('empty');
+  var filtersToggle = doc.getElementById('filtersToggle');
+  var moreFilters = doc.getElementById('moreFilters');
+  var filtersBadge = doc.getElementById('filtersBadge');
+  if (filtersToggle && moreFilters) {
+    filtersToggle.addEventListener('click', function () {
+      var open = moreFilters.classList.toggle('is-open');
+      filtersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  function updateFilterBadge() {
+    if (!filtersBadge) { return; }
+    var n = state.tags.length + (state.scheme !== 'alle' ? 1 : 0) + (state.sector !== 'alle' ? 1 : 0);
+    filtersBadge.textContent = String(n);
+    filtersBadge.hidden = n === 0;
+  }
+  if (resultTotal) { resultTotal.textContent = String(T.length); }
+  function cardHasTag(card, tag) { return ('|' + card.getAttribute('data-tags') + '|').indexOf('|' + tag + '|') !== -1; }
+  function matches(card, st) {
+    if (st.tier === 'fav') { if (card.getAttribute('data-fav') !== '1') { return false; } }
+    else if (st.tier === 'shopify') { if (card.getAttribute('data-shopify') !== '1') { return false; } }
+    else if (st.tier !== 'alle' && card.getAttribute('data-tier') !== st.tier) { return false; }
+    if (st.scheme !== 'alle' && card.getAttribute('data-scheme').indexOf(st.scheme) === -1) { return false; }
+    if (st.sector !== 'alle' && card.getAttribute('data-sector') !== st.sector) { return false; }
+    if (st.q && card.getAttribute('data-text').indexOf(st.q) === -1) { return false; }
+    for (var i = 0; i < st.tags.length; i++) { if (!cardHasTag(card, st.tags[i])) { return false; } }
+    return true;
+  }
+  function withState(over) {
+    var c = { tier: state.tier, tags: state.tags.slice(), q: state.q, scheme: state.scheme, sector: state.sector };
+    for (var k in over) { if (over.hasOwnProperty(k)) { c[k] = over[k]; } }
+    return c;
+  }
+  function countWith(st) { var n = 0; for (var i = 0; i < cards.length; i++) { if (matches(cards[i], st)) { n++; } } return n; }
+  function updateCounts() {
+    chips.forEach(function (chip) { var el = chip.querySelector('.n'); if (el) { el.textContent = countWith(withState({ tier: chip.getAttribute('data-tier') })); } });
+    featureChips.forEach(function (chip) {
+      var tag = chip.getAttribute('data-tag');
+      var tags = state.tags.indexOf(tag) === -1 ? state.tags.concat(tag) : state.tags;
+      var el = chip.querySelector('.n'); if (el) { el.textContent = countWith(withState({ tags: tags })); }
+    });
+  }
+  function syncHash() {
+    var parts = [];
+    if (state.q) { parts.push('q=' + encodeURIComponent(state.q)); }
+    if (state.tier !== 'alle') { parts.push('tier=' + encodeURIComponent(state.tier)); }
+    if (state.scheme !== 'alle') { parts.push('scheme=' + encodeURIComponent(state.scheme)); }
+    if (state.sector !== 'alle') { parts.push('sector=' + encodeURIComponent(state.sector)); }
+    if (state.tags.length) { parts.push('tags=' + state.tags.map(encodeURIComponent).join(',')); }
+    if (state.sort !== 'num') { parts.push('sort=' + encodeURIComponent(state.sort)); }
+    var hash = parts.join('&');
+    try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch (e) {}
+  }
+  function applySort() {
+    var mode = state.sort, arr = cards.slice();
+    arr.sort(function (a, b) {
+      if (mode === 'az') { var ta = a.getAttribute('data-title'), tb = b.getAttribute('data-title'); return ta < tb ? -1 : (ta > tb ? 1 : 0); }
+      if (mode === 'adv') { var na = +(a.getAttribute('data-ntags')||'0'), nb = +(b.getAttribute('data-ntags')||'0'); return nb - na; }
+      var ai = +a.getAttribute('data-id'), bi = +b.getAttribute('data-id');
+      return mode === 'new' ? bi - ai : ai - bi;
+    });
+    arr.forEach(function (c) { grid.appendChild(c); });
+  }
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var show = matches(card, state);
+      card.classList.toggle('is-hidden', !show);
+      if (show) { shown++; }
+    });
+    if (resultCount) { resultCount.textContent = shown; }
+    if (resultTitle) {
+      var label;
+      if (state.q) { label = 'Zoekresultaten'; }
+      else if (state.tier === 'shopify') { label = 'Shopify-ready templates'; }
+      else if (state.tier === 'fav') { label = 'Favorieten'; }
+      else if (state.tier !== 'alle') { label = (TIERS[state.tier] ? TIERS[state.tier].label : '') + '-templates'; }
+      else if (state.sector !== 'alle') { label = cap(state.sector); }
+      else if (state.tags.length || state.scheme !== 'alle') { label = 'Gefilterd'; }
+      else { label = 'Alle templates'; }
+      resultTitle.textContent = label;
+    }
+    if (emptyEl) { emptyEl.classList.toggle('show', shown === 0); }
+    updateCounts();
+    updateFilterBadge();
+    syncHash();
+  }
+
+  /* ---- interacties ---- */
+  function syncCardTags() {
+    var set = {}; state.tags.forEach(function (t) { set[t] = 1; });
+    cards.forEach(function (card) {
+      var btns = card.querySelectorAll('.tag');
+      for (var i = 0; i < btns.length; i++) { btns[i].setAttribute('aria-pressed', set[btns[i].getAttribute('data-tag')] ? 'true' : 'false'); }
+    });
+  }
+  function toggleTag(tag) {
+    var idx = state.tags.indexOf(tag);
+    if (idx === -1) { state.tags.push(tag); } else { state.tags.splice(idx, 1); }
+    featureChips.forEach(function (c) { c.setAttribute('aria-pressed', state.tags.indexOf(c.getAttribute('data-tag')) !== -1 ? 'true' : 'false'); });
+    syncCardTags();
+    apply();
+  }
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      state.tier = chip.getAttribute('data-tier');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  featureChips.forEach(function (chip) { chip.addEventListener('click', function () { toggleTag(chip.getAttribute('data-tag')); }); });
+  grid.addEventListener('click', function (e) {
+    var fb = e.target && e.target.closest ? e.target.closest('.fav-btn') : null;
+    if (fb && grid.contains(fb)) {
+      e.preventDefault(); e.stopPropagation();
+      var card = fb.closest('.card');
+      var sl = card ? card.getAttribute('data-slug') : null;
+      if (!sl) { return; }
+      var isFav = !favSlugs.has(sl);
+      if (isFav) { favSlugs.add(sl); } else { favSlugs.delete(sl); }
+      try { localStorage.setItem('bron-favs', JSON.stringify(Array.from(favSlugs))); } catch(e2){}
+      if (card) { card.setAttribute('data-fav', isFav ? '1' : '0'); }
+      fb.classList.toggle('is-fav', isFav);
+      fb.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      fb.setAttribute('aria-label', (isFav ? 'Verwijder uit' : 'Voeg toe aan') + ' favorieten');
+      apply();
+      return;
+    }
+    var btn = e.target && e.target.closest ? e.target.closest('.tag') : null;
+    if (btn && grid.contains(btn)) {
+      e.preventDefault();
+      toggleTag(btn.getAttribute('data-tag'));
+      var tb = doc.getElementById('collectie');
+      if (tb && tb.scrollIntoView) { tb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  });
+  if (search) { search.addEventListener('input', function () { state.q = search.value.trim().toLowerCase(); apply(); }); }
+  schemeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.scheme = btn.getAttribute('data-scheme');
+      schemeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  if (sectorSel) { sectorSel.addEventListener('change', function () { state.sector = sectorSel.value; apply(); }); }
+  if (sortSel) { sortSel.addEventListener('change', function () { state.sort = sortSel.value; applySort(); apply(); }); }
+
+  function reflect() {
+    if (search) { search.value = state.q; }
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-tier') === state.tier ? 'true' : 'false'); });
+    featureChips.forEach(function (c) { c.setAttribute('aria-pressed', state.tags.indexOf(c.getAttribute('data-tag')) !== -1 ? 'true' : 'false'); });
+    schemeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-scheme') === state.scheme ? 'true' : 'false'); });
+    if (sectorSel) { sectorSel.value = state.sector; }
+    if (sortSel) { sortSel.value = state.sort; }
+    syncCardTags();
+  }
+
+  /* ---- deelbare filters via de URL-hash ---- */
+  (function readHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h) { return; }
+    h.split('&').forEach(function (kv) {
+      var i = kv.indexOf('='); if (i === -1) { return; }
+      var key = kv.slice(0, i), val;
+      try { val = decodeURIComponent(kv.slice(i + 1)); } catch (e) { return; }
+      if (key === 'q') { state.q = val.toLowerCase(); }
+      else if (key === 'tier' && (val === 'alle' || val === 'fav' || val === 'shopify' || TIERS[val])) { state.tier = val; }
+      else if (key === 'scheme' && (val === 'light' || val === 'dark')) { state.scheme = val; }
+      else if (key === 'sector' && sectorCounts[val]) { state.sector = val; }
+      else if (key === 'tags') { state.tags = val.split(',').map(function (t) { return t.toLowerCase(); }).filter(Boolean); }
+      else if (key === 'sort' && (val === 'az' || val === 'new' || val === 'num' || val === 'adv')) { state.sort = val; }
+    });
+  })();
+  reflect();
+  applySort();
+  apply();
+
+  /* desktop start ingeklapt; open automatisch als er al een geavanceerd filter actief is (bv. via deellink) */
+  if (filtersToggle && moreFilters && (state.tags.length || state.scheme !== 'alle' || state.sector !== 'alle' || state.sort !== 'num')) {
+    moreFilters.classList.add('is-open');
+    filtersToggle.setAttribute('aria-expanded', 'true');
+  }
+
+  var resetBtn = doc.getElementById('reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state.tier = 'alle'; state.tags = []; state.q = ''; state.scheme = 'alle'; state.sector = 'alle';
+      reflect();
+      apply();
+    });
+  }
+
+  /* ---- toetsenbord: "/" focust de zoekbalk, Esc wist ---- */
+  doc.addEventListener('keydown', function (e) {
+    var el = e.target;
+    var typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      if (search) { search.focus(); }
+    } else if (e.key === 'Escape' && el === search && search) {
+      search.value = ''; state.q = ''; apply();
+    }
+  });
+
+  /* ---- verras me ---- */
+  var surprise = doc.getElementById('surprise');
+  if (surprise) {
+    surprise.addEventListener('click', function () {
+      var pool = cards.filter(function (c) { return !c.classList.contains('is-hidden'); });
+      if (!pool.length) { pool = cards; }
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      window.open(pick.getAttribute('data-href'), '_blank', 'noopener');
+    });
+  }
+
+  /* ---- reveal ---- */
+  if (root.classList.contains('anim-ok') && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      var vis = entries.filter(function (e) { return e.isIntersecting; });
+      vis.forEach(function (en, i) {
+        en.target.style.setProperty('--d', (i * 55) + 'ms');
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+
+  /* ---- header solid + scroll-progress ---- */
+  var header = doc.getElementById('header');
+  var progress = doc.getElementById('scrollProgress');
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var y = window.pageYOffset || 0;
+    if (header) { header.classList.toggle('is-solid', y > 16); }
+    if (progress) { var sc = doc.documentElement.scrollHeight - window.innerHeight; progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, sc > 0 ? y / sc : 0)).toFixed(4) + ')'; }
+  }
+  function tick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick, { passive: true });
+  frame();
+
+  /* ---- jaar + count ---- */
+  var y = doc.getElementById('year'); if (y) { y.textContent = String(new Date().getFullYear()); }
+  var hc = doc.getElementById('hcount'); if (hc) { hc.textContent = T.length; }
+  var fc = doc.getElementById('footerCount'); if (fc) { fc.textContent = T.length + ' templates'; }
+  var ec = doc.getElementById('eyebrow-count'); if (ec) { ec.textContent = T.length; }
+
+  /* ============================================================
+     ACHTERGROND-CANVAS — zwevende kleurblobs
+     ============================================================ */
+  (function bg() {
+    var canvas = doc.getElementById('bg'); if (!canvas || !canvas.getContext) { return; }
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var W = 0, H = 0, blobs = [], raf = null;
+    var COLORS = ['#ff5d8f', '#a06bff', '#5b8cff', '#38e0c8', '#f5b13d', '#ff6a4d'];
+    function make() {
+      var n = window.innerWidth < 640 ? 4 : 6;
+      blobs = [];
+      var s = 20240613;
+      function rnd() { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }
+      for (var i = 0; i < n; i++) {
+        blobs.push({
+          x: rnd() * W, y: rnd() * H,
+          r: (0.18 + rnd() * 0.22) * Math.max(W, H),
+          col: COLORS[i % COLORS.length],
+          dx: (rnd() - 0.5) * 0.16, dy: (rnd() - 0.5) * 0.16,
+          ph: rnd() * Math.PI * 2
+        });
+      }
+    }
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      make();
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < blobs.length; i++) {
+        var b = blobs[i];
+        var ox = reduced ? 0 : Math.sin(t * 0.0001 + b.ph) * W * 0.04;
+        var oy = reduced ? 0 : Math.cos(t * 0.00012 + b.ph) * H * 0.04;
+        if (!reduced) { b.x += b.dx; b.y += b.dy; if (b.x < -b.r) { b.x = W + b.r; } if (b.x > W + b.r) { b.x = -b.r; } if (b.y < -b.r) { b.y = H + b.r; } if (b.y > H + b.r) { b.y = -b.r; } }
+        var g = ctx.createRadialGradient(b.x + ox, b.y + oy, 0, b.x + ox, b.y + oy, b.r);
+        g.addColorStop(0, hexA(b.col, 0.30));
+        g.addColorStop(1, hexA(b.col, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(b.x + ox, b.y + oy, b.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    function hexA(hex, al) { var h = hex.replace('#', ''); var n = parseInt(h, 16); return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + al + ')'; }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    if (reduced) { draw(0); }
+    else {
+      function loop(t) { draw(t); raf = requestAnimationFrame(loop); }
+      doc.addEventListener('visibilitychange', function () { if (doc.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } } else if (!raf) { raf = requestAnimationFrame(loop); } });
+      raf = requestAnimationFrame(loop);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

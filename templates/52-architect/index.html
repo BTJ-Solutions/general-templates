@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grond — architectenbureau, Eindhoven</title>
+<meta name="description" content="Grond is een architectenbureau in Eindhoven. Wij ontwerpen gebouwen die hun plek begrijpen — met materiaal, licht en tijd. Bekijk onze projecten.">
+<meta name="theme-color" content="#ece9e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   GROND — architectenbureau.
+   ARCHETYPE A: sticky side-rail. Vaste verticale zijkolom met
+   merk + navigatie + voortgang/projectindex links; rustig
+   beeldraster rechts. Geen bovenbalk.
+   ============================================================ */
+:root{
+  --paper:#ece9e3; --paper-2:#e1ddd3; --paper-3:#d6d1c5; --ink:#1c1b19; --ink-2:#56524b; --muted:#837e74;
+  --rust:#b4552c; --rust-2:#933f1c; --line:rgba(28,27,25,.18); --line-soft:rgba(28,27,25,.10);
+  --disp:"Space Grotesk",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif;
+  --rail:300px; --gutter:clamp(1.3rem,4vw,3.5rem);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.05rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}::selection{background:var(--rust);color:var(--paper)}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.disp{font-family:var(--disp)}
+.mono{font-family:var(--disp);font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.skip{position:fixed;top:-100px;left:1rem;z-index:200;background:var(--ink);color:var(--paper);padding:.6rem 1rem;transition:top .25s}.skip:focus{top:1rem}
+
+/* ---- de side-rail (vaste linkerkolom) ---- */
+.rail{position:fixed;top:0;left:0;bottom:0;width:var(--rail);z-index:50;display:flex;flex-direction:column;padding:clamp(1.8rem,3vw,2.6rem) clamp(1.6rem,2.5vw,2.4rem);background:var(--ink);color:var(--paper)}
+.rail .logo{font-family:var(--disp);font-weight:700;font-size:1.7rem;letter-spacing:-.02em;color:var(--paper)}
+.rail .logo i{font-style:normal;color:var(--rust)}
+.rail .tagline{margin-top:.6rem;font-size:.82rem;color:#a9a497;max-width:24ch;line-height:1.5}
+.rail nav{margin-top:clamp(2rem,4vw,3rem);display:flex;flex-direction:column;gap:.1rem}
+.rail nav a{display:flex;align-items:baseline;gap:.7rem;font-family:var(--disp);font-weight:500;font-size:.95rem;color:#c8c3b8;padding:.6rem 0;border-bottom:1px solid rgba(236,233,227,.08);transition:color .3s,padding-left .3s}
+.rail nav a .n{font-size:.68rem;color:var(--muted)}
+.rail nav a:hover{color:var(--paper);padding-left:.4rem}
+.rail nav a.active{color:#fff;padding-left:.4rem}
+.rail nav a.active .n{color:var(--rust)}
+.rail .spacer{flex:1}
+.rail .foot-rail{font-size:.74rem;color:var(--muted);line-height:1.7}
+.rail .foot-rail a{border-bottom:1px solid rgba(236,233,227,.2)}.rail .foot-rail a:hover{color:var(--paper)}
+.rail .foot-rail .cta{display:inline-block;margin-bottom:1rem;font-family:var(--disp);font-weight:600;font-size:.92rem;color:var(--paper);border:1px solid rgba(236,233,227,.3);padding:.5rem 1rem;transition:border-color .3s,background-color .3s}
+.rail .foot-rail .cta:hover{border-color:var(--rust);background:var(--rust);color:#fff}
+
+/* ---- mobiele rail (top + uitklap) ---- */
+.rail-top{display:none}
+@media(max-width:900px){
+  :root{--rail:0px}
+  .rail{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:.9rem var(--gutter)}
+  .rail .tagline,.rail .spacer,.rail .foot-rail{display:none}
+  .rail nav{position:fixed;inset:64px 0 auto 0;background:var(--ink);margin:0;padding:1rem var(--gutter) 1.5rem;border-top:1px solid rgba(236,233,227,.1);transform:translateY(-130%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+  .rail nav.open{transform:none}
+  .rail-top{display:inline-block}
+  .burger{border:1px solid rgba(236,233,227,.3);color:var(--paper);padding:.5rem .85rem;font-family:var(--disp);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:transparent}
+}
+
+/* ---- content-vlak rechts van de rail ---- */
+.main{margin-left:var(--rail);min-height:100vh}
+@media(max-width:900px){.main{margin-left:0;padding-top:64px}}
+.pad{padding-inline:var(--gutter)}
+.section{padding-block:clamp(2.6rem,5vw,4.2rem)}
+
+/* hero: groot beeld in rustig raster */
+.hero{padding-top:clamp(2.6rem,5vw,4rem)}
+.hero .top{display:grid;grid-template-columns:1fr;gap:1.4rem;max-width:900px}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;letter-spacing:-.03em}
+.hero h1 i{font-style:normal;color:var(--rust)}
+.hero p{color:var(--ink-2);max-width:46ch;font-size:1.14rem}
+.hero-fig{margin-top:clamp(2rem,4vw,3rem)}
+.hero-fig img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.hero-meta{display:flex;gap:clamp(1.2rem,3vw,2.6rem);flex-wrap:wrap;border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1.3rem;font-size:.88rem;color:var(--ink-2)}
+.hero-meta b{font-family:var(--disp);font-weight:600;color:var(--ink)}
+
+/* projecten: rustig beeldraster, scroll-spy via rail */
+.proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:clamp(2rem,4vw,3rem);margin-bottom:clamp(1.5rem,3vw,2.4rem)}
+.proj-head h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.6rem,3vw,2.6rem)}
+@media(max-width:620px){.proj-grid{grid-template-columns:1fr}}
+.proj{scroll-margin-top:120px}
+.proj.wide{grid-column:1/-1}
+.proj .img{aspect-ratio:16/11;overflow:hidden;background:var(--paper-3)}
+.proj.wide .img{aspect-ratio:16/7}
+.proj .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .img img{transform:scale(1.03)}
+.proj .img.block{display:grid;place-items:center}
+.proj .img.block span{font-family:var(--disp);font-weight:700;font-size:clamp(3rem,8vw,6rem);color:rgba(28,27,25,.14)}
+.proj .cap{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-top:1rem;flex-wrap:wrap}
+.proj .cap h3{font-family:var(--disp);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.proj .cap .meta{font-family:var(--disp);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.proj p{color:var(--ink-2);margin-top:.6rem;max-width:60ch}
+
+/* bureau */
+.bureau{background:var(--ink);color:var(--paper)}
+.bureau .inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);padding-block:clamp(3rem,6vw,5rem)}
+@media(max-width:760px){.bureau .inner{grid-template-columns:1fr;gap:2rem}}
+.bureau h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05;margin-top:1rem}
+.bureau h2 i{font-style:normal;color:var(--rust)}
+.bureau p{color:#c8c3b8;font-size:1.12rem}.bureau p+p{margin-top:1rem}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-self:center}
+.nums b{font-family:var(--disp);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);display:block;color:var(--rust)}
+.nums span{color:#a9a497;font-size:.92rem}
+
+/* contact */
+.cta-sec{border-top:1px solid var(--line)}
+.cta-sec .inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media(max-width:760px){.cta-sec .inner{grid-template-columns:1fr;gap:1.5rem}}
+.cta-sec h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,3.6rem);line-height:1.02;letter-spacing:-.02em}
+.cta-sec h2 i{font-style:normal;color:var(--rust)}
+.cta-sec address{font-style:normal;color:var(--ink-2);line-height:1.9;font-size:1.05rem}
+.cta-sec address a{border-bottom:1px solid var(--line)}.cta-sec address a:hover{border-color:var(--rust)}
+.cta-sec .big{font-family:var(--disp);font-weight:600;font-size:1.5rem;margin-bottom:.8rem}
+
+.foot{border-top:1px solid var(--line);padding-block:1.8rem}
+.foot .f{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-family:var(--disp);font-size:.78rem;letter-spacing:.06em}
+@media (prefers-reduced-motion:no-preference){[data-r]{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}[data-r].in{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#projecten">Naar de projecten</a>
+
+<!-- SIDE-RAIL: merk + navigatie + scroll-spy + contact -->
+<header class="rail">
+  <a class="logo" href="#top">Grond<i>.</i></a>
+  <p class="tagline">Architectenbureau in Eindhoven — wij bouwen met grond, licht en tijd.</p>
+  <button class="burger rail-top" id="burger" aria-expanded="false">Menu</button>
+  <nav id="nav" aria-label="Hoofdnavigatie">
+    <a href="#top" data-for="top"><span class="n">00</span> Start</a>
+    <a href="#projecten" data-for="projecten"><span class="n">01</span> Projecten</a>
+    <a href="#bureau" data-for="bureau"><span class="n">02</span> Bureau</a>
+    <a href="#contact" data-for="contact"><span class="n">03</span> Contact</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="foot-rail">
+    <a class="cta" href="#contact">Plan een gesprek</a><br>
+    Torenallee 45, Eindhoven<br>
+    <a href="tel:+31402370880">040 — 237 08 80</a><br>
+    &copy; <span id="jaar">2026</span> · lid BNA
+  </div>
+</header>
+
+<div class="main" role="main">
+  <section class="hero section pad" id="hero">
+    <div class="top" data-r>
+      <span class="mono" style="color:var(--rust)">Architecten · Eindhoven · sinds 2008</span>
+      <h1>Wij bouwen met <i>grond,</i> licht en tijd.</h1>
+      <p>Gebouwen die hun plek begrijpen. We werken traag, met eerlijke materialen, en ontwerpen voor de mensen die er straks wonen of werken.</p>
+    </div>
+    <figure class="hero-fig" data-r><img src="https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&fit=crop&w=1400&q=72" alt="Sculpturale gevel tegen een blauwe lucht" width="1400" height="700"></figure>
+    <div class="hero-meta">
+      <span><b>Woningbouw</b> · particulier &amp; collectief</span>
+      <span><b>Renovatie</b> &amp; herbestemming</span>
+      <span><b>Openbaar</b> &amp; cultuur</span>
+      <span><b>Interieur</b> &amp; meubel</span>
+    </div>
+  </section>
+
+  <section class="section pad" id="projecten">
+    <div class="proj-head"><h2>Geselecteerde projecten</h2><span class="mono" style="color:var(--muted)">2016 — 2026</span></div>
+    <div class="proj-grid">
+      <article class="proj wide" id="p1" data-r><div class="img"><img src="https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&fit=crop&w=1400&q=72" alt="Huis aan de Dommel" width="1400" height="612" loading="lazy"></div><div class="cap"><h3>Huis aan de Dommel</h3><span class="meta">Woonhuis · 2024</span></div><p>Een vrijstaand huis dat zich naar het water vouwt. Massief metselwerk aan de straat, volledig glas aan de rivier — wonen tussen baksteen en licht.</p></article>
+      <article class="proj" id="p2" data-r><div class="img"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=72" alt="Toren Strijp" width="900" height="619" loading="lazy"></div><div class="cap"><h3>Toren Strijp</h3><span class="meta">Woontoren · 2023</span></div><p>48 woningen op een voormalig fabrieksterrein. Een robuust betonnen casco met groene loggia's, zodat iedere woning een eigen buiten heeft.</p></article>
+      <article class="proj" id="p3" data-r><div class="img block"><span>03</span></div><div class="cap"><h3>Hof van Acht</h3><span class="meta">Collectief wonen · 2021</span></div><p>Acht huishoudens rond een gedeelde binnentuin. Privé waar het moet, samen waar het kan — een hof als klein dorp in de stad.</p></article>
+      <article class="proj wide" id="p4" data-r><div class="img block"><span>04</span></div><div class="cap"><h3>Kapel, herbestemd</h3><span class="meta">Herbestemming · 2019</span></div><p>Een leegstaande kapel werd werkplaats en ontmoetingsplek. We lieten de ruimte vooral met rust; ingrepen zijn zichtbaar nieuw, nooit nep-oud.</p></article>
+    </div>
+  </section>
+
+  <section class="bureau" id="bureau"><div class="inner pad">
+    <div data-r>
+      <span class="mono" style="color:var(--rust)">Het bureau</span>
+      <h2>Architectuur is een <i>werkwoord</i></h2>
+      <p>We zijn een klein team van zeven, en dat blijven we ook. Zo kennen we elk project van schets tot oplevering, en zit er altijd een ontwerper aan tafel — geen accountmanager.</p>
+      <p>Duurzaam bouwen is voor ons geen keurmerk maar vanzelfsprekend: hergebruik wat er staat, kies materiaal dat veroudert in schoonheid, en ontwerp zodat een gebouw makkelijk een tweede leven krijgt.</p>
+    </div>
+    <div class="nums" data-r>
+      <div><b>2008</b><span>opgericht</span></div>
+      <div><b>60+</b><span>opgeleverde projecten</span></div>
+      <div><b>7</b><span>mensen in het bureau</span></div>
+      <div><b>4</b><span>architectuurprijzen</span></div>
+    </div>
+  </div></section>
+
+  <section class="cta-sec section pad" id="contact"><div class="inner">
+    <div data-r><h2>Een plek met<br>een <i>opgave?</i></h2></div>
+    <div data-r>
+      <div class="big">Laten we kennismaken.</div>
+      <address>
+        Torenallee 45, 5617 BA Eindhoven<br>
+        <a href="tel:+31402370880">040 — 237 08 80</a><br>
+        <a href="mailto:bureau@grond-architecten.nl">bureau@grond-architecten.nl</a>
+      </address>
+    </div>
+  </div></section>
+
+  <footer class="foot pad"><div class="f">
+    <span>Grond architecten</span>
+    <span>&copy; <span id="jaar2">2026</span> · Eindhoven · lid BNA</span>
+  </div></footer>
+</div>
+
+<script>
+(function(){
+  var doc=document,reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  var y=new Date().getFullYear();['jaar','jaar2'].forEach(function(id){var e=doc.getElementById(id);if(e)e.textContent=y;});
+  var nav=doc.getElementById('nav'),bg=doc.getElementById('burger');
+  if(bg){bg.addEventListener('click',function(){var o=!nav.classList.contains('open');nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);});nav.addEventListener('click',function(e){if(e.target.closest('a'))nav.classList.remove('open');});}
+  if(!reduced&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1,rootMargin:'0px 0px -6% 0px'});doc.querySelectorAll('[data-r]').forEach(function(el){io.observe(el);});}
+  /* scroll-spy: markeer de actieve sectie in de side-rail */
+  var links={};nav.querySelectorAll('a[data-for]').forEach(function(a){links[a.getAttribute('data-for')]=a;});
+  var secs=['hero','projecten','bureau','contact'];
+  if('IntersectionObserver'in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id==='hero'?'top':en.target.id;Object.keys(links).forEach(function(k){links[k].classList.toggle('active',k===id);});}});},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    secs.forEach(function(id){var el=doc.getElementById(id);if(el)spy.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>

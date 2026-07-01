@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adem — yogastudio in Nijmegen</title>
+<meta name="description" content="Adem is een rustige yogastudio in Nijmegen. Vinyasa, yin en hatha in kleine groepen, voor elk niveau. Probeer je eerste les voor € 5.">
+<meta name="theme-color" content="#efe9df">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ADEM — yogastudio, Nijmegen.
+   ARCHETYPE H — minimaal & gecentreerd, veel witruimte, zen.
+   ============================================================ */
+:root{
+  --sand:#efe9df; --sand-2:#e5dccd; --ink:#2e2a24; --ink-2:#5e564b; --muted:#867c6e;
+  --terra:#c1714e; --terra-2:#a85b3a; --sage:#7e8a6a; --line:rgba(46,42,36,.14); --line-soft:rgba(46,42,36,.07);
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  --measure:640px; --gutter:clamp(1.4rem,6vw,3rem);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:1.06rem;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}::selection{background:var(--terra);color:#fff}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.serif{font-family:var(--serif)}
+.kicker{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--terra-2)}
+.skip{position:fixed;top:-100px;left:1rem;z-index:200;background:var(--terra);color:#fff;padding:.6rem 1rem;transition:top .25s}.skip:focus{top:1rem}
+
+/* centered column — alles ademt rond één smalle as */
+.col{width:100%;max-width:var(--measure);margin-inline:auto;padding-inline:var(--gutter);text-align:center}
+.col-wide{max-width:880px}
+
+/* MINIMALE, GECENTREERDE NAV: logo in het midden, links eronder */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(239,233,223,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:box-shadow .3s,padding .3s}
+.hdr.stuck{box-shadow:0 10px 30px -26px rgba(46,42,36,.5)}
+.hdr-inner{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1.1rem var(--gutter) .9rem;transition:padding .35s}
+.hdr.stuck .hdr-inner{padding-block:.7rem}
+.logo{font-family:var(--serif);font-weight:400;font-size:1.7rem;letter-spacing:.18em;text-transform:lowercase}
+.nav{display:flex;align-items:center;gap:clamp(1rem,3vw,2.2rem)}
+.nav a{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}.nav a:hover{color:var(--terra-2)}
+.burger{display:none;border:1px solid var(--line);border-radius:99px;padding:.45rem 1rem;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:720px){
+  .nav{position:fixed;inset:0 0 auto;background:var(--sand);flex-direction:column;justify-content:center;min-height:100vh;gap:1.6rem;transform:translateY(-110%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:60;padding-block:5rem}
+  .nav.open{transform:none}.nav a{font-size:1.05rem}
+  .burger{display:inline-block}
+}
+
+/* HERO — één gecentreerde kolom, monumentale rustige typografie */
+.hero{padding-block:clamp(4rem,14vh,9rem)}
+.hero .dot{width:8px;height:8px;border-radius:50%;background:var(--terra);margin:0 auto 2rem;opacity:.85}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,11vw,6.6rem);line-height:1.02;letter-spacing:-.015em;margin-bottom:1.6rem}
+.hero h1 em{font-style:italic;color:var(--terra-2)}
+.hero p.lead{color:var(--ink-2);font-size:clamp(1.1rem,2.4vw,1.35rem);max-width:42ch;margin:0 auto}
+.hero-act{margin-top:2.6rem;display:flex;gap:1.6rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--terra-2);color:#fff;padding:.9rem 1.8rem;border-radius:99px;font-weight:600;font-size:.95rem;display:inline-block;transition:background-color .25s,transform .25s}
+.btn:hover{background:var(--terra);transform:translateY(-2px)}
+.lnk{border-bottom:1.5px solid var(--sage);padding-bottom:3px}.lnk:hover{color:var(--sage)}
+
+/* HERO-BEELD — breed, rustig, als bedaarde adempauze onder de titel */
+.hero-fig{margin-top:clamp(3rem,7vw,5rem)}
+.hero-fig img{width:100%;max-width:1080px;margin-inline:auto;aspect-ratio:16/8;object-fit:cover;border-radius:999px 999px 16px 16px;filter:grayscale(.12)}
+
+/* dunne ankerlijn tussen secties — strak verankerd, zen */
+.rule{width:1px;height:clamp(3rem,7vw,5rem);background:var(--line);margin:0 auto}
+
+.sec{padding-block:clamp(3rem,8vw,5.5rem)}
+.sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.1rem,5vw,3.4rem);margin-top:.7rem;line-height:1.1}
+.sec-h p{color:var(--ink-2);margin:.8rem auto 0;max-width:46ch}
+
+/* ADEM-BEGELEIDER — signature: rustige 4-tellen-ademcirkel */
+.breath{margin:clamp(2.5rem,6vw,4rem) auto 0;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.breath .ring{width:clamp(120px,30vw,180px);height:clamp(120px,30vw,180px);border-radius:50%;border:1.5px solid var(--terra);display:grid;place-items:center;position:relative}
+.breath .ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(193,113,78,.16),transparent 70%);transform:scale(.55)}
+.breath .cue{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--terra-2)}
+.breath .hint{font-size:.82rem;letter-spacing:.06em;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .breath.run .ring::before{animation:breathe 11s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(.5)}36%{transform:scale(1)}50%{transform:scale(1)}86%{transform:scale(.5)}}
+}
+
+/* WEEKROOSTER — gecentreerd, met vandaag-markering (behouden) */
+.rooster{background:var(--sand-2)}
+.week{display:grid;gap:0;max-width:640px;margin:clamp(2rem,4vw,3rem) auto 0;text-align:left}
+.dayrow{display:grid;grid-template-columns:7rem 1fr;gap:1.5rem;padding:1.3rem 0;border-bottom:1px solid var(--line-soft)}
+.dayrow:first-child{border-top:1px solid var(--line-soft)}
+.dayrow .d{font-family:var(--serif);font-size:1.25rem}
+.dayrow.today{position:relative}
+.dayrow.today::before{content:"";position:absolute;left:-1.1rem;top:1.55rem;width:6px;height:6px;border-radius:50%;background:var(--terra)}
+.dayrow.today .d{color:var(--terra-2)}
+.dayrow.today .d::after{content:" · vandaag";font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-2)}
+.cls{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap}
+.cls + .cls{margin-top:.5rem}
+.cls .t{font-variant-numeric:tabular-nums;color:var(--ink);min-width:5.2rem}
+.cls .nm{font-weight:600}
+.cls .lv{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.1rem .55rem}
+
+/* LESSEN — drie rustige kolommen, gecentreerd */
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.6rem,3vw,2.6rem);margin-top:clamp(2rem,4vw,3rem)}
+@media(max-width:720px){.types{grid-template-columns:1fr;gap:2rem}}
+.type{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.type .no{font-family:var(--serif);font-style:italic;color:var(--terra);font-size:1.1rem}
+.type h3{font-family:var(--serif);font-weight:400;font-size:1.55rem}
+.type p{color:var(--ink-2);font-size:.98rem;max-width:30ch}
+
+/* OVER — gecentreerd citaat met portret, ingehouden */
+.over{background:var(--sand-2)}
+.over img{width:clamp(180px,40vw,240px);aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05);border-radius:50%;margin:0 auto clamp(1.6rem,4vw,2.4rem)}
+.over blockquote{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.35;max-width:24ch;margin:0 auto}
+.over .body{color:var(--ink-2);font-size:1.08rem;max-width:46ch;margin:1.8rem auto 0}
+.over .sign{margin-top:1.4rem;font-family:var(--serif);font-style:italic;color:var(--terra-2)}
+
+/* TARIEVEN — gecentreerde, smalle prijslijst */
+.tar{max-width:520px;margin:clamp(2rem,4vw,3rem) auto 0;text-align:left}
+.tar .row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.85rem 0;border-bottom:1px solid var(--line-soft)}
+.tar .row:first-child{border-top:1px solid var(--line-soft)}
+.tar .row .nm small{display:block;color:var(--muted);font-size:.86rem}
+.tar .row .pr{font-variant-numeric:tabular-nums;color:var(--terra-2);font-weight:600;white-space:nowrap}
+
+/* BEZOEK / RESERVEREN — gecentreerd blok */
+.bez address{font-style:normal;color:var(--ink-2);line-height:1.9;margin:clamp(1.6rem,4vw,2.4rem) 0 1.4rem}.bez address a{border-bottom:1px solid var(--line)}
+.bez .form{display:grid;gap:.8rem;max-width:420px;margin:0 auto;text-align:left}
+.bez .form input{border:1px solid var(--line);background:var(--sand);padding:.85rem .9rem;border-radius:8px}
+.bez .form input:focus{outline:none;border-color:var(--terra)}
+.bez .form button{justify-self:center;background:var(--terra-2);color:#fff;border:0;padding:.9rem 1.9rem;border-radius:99px;font-weight:600;cursor:pointer;margin-top:.3rem}
+.bez .form button:hover{background:var(--terra)}
+.bez .ok{display:none;color:var(--sage);font-style:italic;text-align:center}.bez .form.sent>*{display:none}.bez .form.sent .ok{display:block}
+
+.foot{background:var(--ink);color:#cfc7ba;padding-block:clamp(2.5rem,5vw,3.5rem);text-align:center}
+.foot .logo{color:#fff;display:block;margin-bottom:.6rem}
+.foot .small{font-size:.84rem;color:#a89e90}
+@media (prefers-reduced-motion:no-preference){[data-r]{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}[data-r].in{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#rooster">Naar het rooster</a>
+<header class="hdr" id="hdr"><div class="hdr-inner">
+  <a class="logo" href="#top">adem</a>
+  <nav class="nav" id="nav"><a href="#rooster">Rooster</a><a href="#lessen">Lessen</a><a href="#over">Over</a><a href="#bezoek">Tarieven</a></nav>
+  <button class="burger" id="burger" aria-expanded="false">Menu</button>
+</div></header>
+
+<main>
+  <section class="hero"><div class="col">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="kicker">Yogastudio · Nijmegen</span>
+    <h1>Adem in,<br>adem <em>uit</em>.</h1>
+    <p class="lead">Een rustige studio met kleine groepen, voor elk niveau. Even uit je hoofd en terug in je lijf — meer is het niet, en precies genoeg.</p>
+    <div class="hero-act"><a class="btn" href="#bezoek">Probeer een proefles</a><a class="lnk" href="#rooster">Bekijk het rooster</a></div>
+  </div>
+  <figure class="hero-fig" data-r><img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=1080&q=72" alt="Iemand in een rustige yogahouding in de studio" width="1080" height="540"></figure>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <section class="sec" id="adem"><div class="col">
+    <div class="sec-h" data-r><span class="kicker">Even landen</span><h2>Adem mee, nog vóór je les</h2><p>Volg de cirkel: in als hij groeit, vasthouden, en zacht uit als hij krimpt. Vier rustige tellen per kant.</p></div>
+    <div class="breath" id="breath" data-r>
+      <div class="ring" aria-hidden="true"></div>
+      <span class="cue" id="breathCue">Adem in</span>
+      <button class="lnk" id="breathBtn" style="background:none;border:0;border-bottom:1.5px solid var(--sage);cursor:pointer">Begin de ademronde</button>
+      <span class="hint">Drie rondes, ongeveer een halve minuut.</span>
+    </div>
+  </div></section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <section class="sec rooster" id="rooster"><div class="col col-wide">
+    <div class="sec-h" data-r><span class="kicker">Weekrooster</span><h2>Wanneer kun je op de mat?</h2><p>Reserveren kan via de app, maar binnenlopen mag ook als er plek is.</p></div>
+    <div class="week" data-r>
+      <div class="dayrow" data-day="1"><div class="d">Maandag</div><div><div class="cls"><span class="t">09:00</span><span class="nm">Hatha</span><span class="lv">alle niveaus</span></div><div class="cls"><span class="t">19:30</span><span class="nm">Vinyasa flow</span><span class="lv">gevorderd</span></div></div></div>
+      <div class="dayrow" data-day="2"><div class="d">Dinsdag</div><div><div class="cls"><span class="t">07:00</span><span class="nm">Sunrise flow</span><span class="lv">alle niveaus</span></div><div class="cls"><span class="t">20:00</span><span class="nm">Yin</span><span class="lv">rustig</span></div></div></div>
+      <div class="dayrow" data-day="3"><div class="d">Woensdag</div><div><div class="cls"><span class="t">09:30</span><span class="nm">Zwangerschapsyoga</span><span class="lv">prenataal</span></div><div class="cls"><span class="t">18:30</span><span class="nm">Vinyasa</span><span class="lv">beginner</span></div></div></div>
+      <div class="dayrow" data-day="4"><div class="d">Donderdag</div><div><div class="cls"><span class="t">09:00</span><span class="nm">Hatha</span><span class="lv">alle niveaus</span></div><div class="cls"><span class="t">20:00</span><span class="nm">Yin &amp; meditatie</span><span class="lv">rustig</span></div></div></div>
+      <div class="dayrow" data-day="5"><div class="d">Vrijdag</div><div><div class="cls"><span class="t">07:00</span><span class="nm">Sunrise flow</span><span class="lv">alle niveaus</span></div><div class="cls"><span class="t">17:30</span><span class="nm">Weekend-release</span><span class="lv">rustig</span></div></div></div>
+      <div class="dayrow" data-day="6"><div class="d">Zaterdag</div><div><div class="cls"><span class="t">10:00</span><span class="nm">Vinyasa flow</span><span class="lv">alle niveaus</span></div></div></div>
+      <div class="dayrow" data-day="0"><div class="d">Zondag</div><div><div class="cls"><span class="t">10:30</span><span class="nm">Slow Sunday</span><span class="lv">rustig</span></div></div></div>
+    </div>
+  </div></section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <section class="sec" id="lessen"><div class="col col-wide">
+    <div class="sec-h" data-r><span class="kicker">De lessen</span><h2>Drie manieren om los te laten</h2></div>
+    <div class="types" data-r>
+      <div class="type"><span class="no">i</span><h3>Vinyasa</h3><p>Dynamisch en stromend, op het ritme van je adem. Je wordt warm, sterk en lekker moe — op de goede manier.</p></div>
+      <div class="type"><span class="no">ii</span><h3>Yin</h3><p>Houdingen die je minutenlang vasthoudt. Zacht voor je spieren, diep voor je bindweefsel, rust voor je hoofd.</p></div>
+      <div class="type"><span class="no">iii</span><h3>Hatha</h3><p>Klassiek en aandachtig, met tijd voor uitleg. De fijne basis om alle andere lessen beter te begrijpen.</p></div>
+    </div>
+  </div></section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <section class="sec over" id="over"><div class="col">
+    <figure data-r><img src="https://images.unsplash.com/photo-1588286840104-8957b019727f?auto=format&fit=crop&w=480&q=72" alt="Een yogales met meerdere deelnemers" width="480" height="480" loading="lazy"></figure>
+    <div data-r>
+      <span class="kicker">Over Adem</span>
+      <blockquote>Geen prestatie, wel aandacht — een plek om even te zijn.</blockquote>
+      <p class="body">Bij Adem hoef je niets te kunnen en niets te bewijzen. Onze docenten kijken naar jou, niet naar de perfecte houding, en houden de groepen klein zodat er aandacht is voor iedereen. Een warme studio met houten vloer, planten en zachte muziek.</p>
+      <p class="sign">— Maartje &amp; Tijn, docenten</p>
+    </div>
+  </div></section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <section class="sec" id="bezoek"><div class="col">
+    <div class="sec-h" data-r><span class="kicker">Tarieven</span><h2>Eerlijk en eenvoudig</h2></div>
+    <div class="tar" data-r>
+      <div class="row"><span class="nm">Proefles<small>eerste keer, kennismaken</small></span><span class="pr">€ 5</span></div>
+      <div class="row"><span class="nm">Losse les</span><span class="pr">€ 14</span></div>
+      <div class="row"><span class="nm">10-rittenkaart<small>3 maanden geldig</small></span><span class="pr">€ 120</span></div>
+      <div class="row"><span class="nm">Onbeperkt / maand<small>alle lessen</small></span><span class="pr">€ 79</span></div>
+      <div class="row"><span class="nm">Student / maand</span><span class="pr">€ 59</span></div>
+    </div>
+    <div class="bez" data-r>
+      <address>
+        Van Welderenstraat 21 · 6511 MA Nijmegen<br>
+        <a href="tel:+31243601199">024 — 360 11 99</a> · <a href="mailto:hoi@adem-yoga.nl">hoi@adem-yoga.nl</a>
+      </address>
+      <p style="color:var(--ink-2);margin-bottom:1.4rem">Reserveer je proefles, dan leggen we een matje voor je klaar.</p>
+      <form class="form" id="form" novalidate>
+        <input id="y-naam" type="text" placeholder="Naam" aria-label="Naam" required>
+        <input id="y-mail" type="email" placeholder="E-mail" aria-label="E-mail" required>
+        <input id="y-les" type="text" placeholder="Welke les wil je proberen?" aria-label="Les">
+        <button type="submit">Reserveer mijn proefles</button>
+        <p class="ok" role="status">Namasté — je proefles staat genoteerd. Tot op de mat.</p>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="col">
+  <span class="logo serif" style="letter-spacing:.18em">adem</span>
+  <span class="small">&copy; <span id="jaar">2026</span> Adem yogastudio · Van Welderenstraat 21, Nijmegen · KvK 66201884</span>
+</div></footer>
+
+<script>
+(function(){
+  var doc=document,reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  function dnow(){try{var w=new Intl.DateTimeFormat('nl-NL',{weekday:'short',timeZone:'Europe/Amsterdam'}).format(new Date()).toLowerCase().slice(0,2);return {zo:0,ma:1,di:2,wo:3,do:4,vr:5,za:6}[w];}catch(e){return new Date().getDay();}}
+  var d=dnow();doc.querySelectorAll('.dayrow').forEach(function(r){if(+r.getAttribute('data-day')===d)r.classList.add('today');});
+  var jaar=doc.getElementById('jaar');if(jaar)jaar.textContent=new Date().getFullYear();
+  var hdr=doc.getElementById('hdr'),nav=doc.getElementById('nav'),bg=doc.getElementById('burger');
+  if(bg){bg.addEventListener('click',function(){var o=!nav.classList.contains('open');nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);});nav.addEventListener('click',function(e){if(e.target.closest('a'))nav.classList.remove('open');});}
+  var tk=false;window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;hdr.classList.toggle('stuck',(window.pageYOffset||0)>8);});}},{passive:true});
+  if(!reduced&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});doc.querySelectorAll('[data-r]').forEach(function(el){io.observe(el);});}
+  /* signature: rustige ademronde */
+  var bb=doc.getElementById('breathBtn'),br=doc.getElementById('breath'),cue=doc.getElementById('breathCue'),timer=null;
+  if(bb&&br){bb.addEventListener('click',function(){
+    if(br.classList.contains('run')){br.classList.remove('run');cue.textContent='Adem in';if(timer){clearInterval(timer);timer=null;}bb.textContent='Begin de ademronde';return;}
+    br.classList.add('run');bb.textContent='Stop';
+    if(reduced){cue.textContent='Adem rustig mee';return;}
+    var seq=['Adem in','Vasthouden','Adem uit','Rust'],i=0;cue.textContent=seq[0];
+    timer=setInterval(function(){i=(i+1)%seq.length;cue.textContent=seq[i];},2750);
+  });}
+  var form=doc.getElementById('form');if(form){form.addEventListener('submit',function(e){e.preventDefault();var n=doc.getElementById('y-naam'),m=doc.getElementById('y-mail');if(!n.value.trim()){n.focus();return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim())){m.focus();return;}form.classList.add('sent');});}
+})();
+</script>
+</body>
+</html>

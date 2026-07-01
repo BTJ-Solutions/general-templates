@@ -1,0 +1,32 @@
+{
+  "current": {
+    "color_background": "#F7F4EE",
+    "color_surface": "#FFFFFF",
+    "color_text": "#161310",
+    "color_text_muted": "#6B655B",
+    "color_accent": "#C89B3C",
+    "color_accent_text": "#0A0A0A",
+    "color_border": "#E7E1D5",
+    "heading_font": "playfair_display_n4",
+    "body_font": "assistant_n4",
+    "page_width": 1280,
+    "corner_radius": 4,
+    "logo_width": 140
+  },
+  "presets": {
+    "Aurum": {
+      "color_background": "#F7F4EE",
+      "color_surface": "#FFFFFF",
+      "color_text": "#161310",
+      "color_text_muted": "#6B655B",
+      "color_accent": "#C89B3C",
+      "color_accent_text": "#0A0A0A",
+      "color_border": "#E7E1D5",
+      "heading_font": "playfair_display_n4",
+      "body_font": "assistant_n4",
+      "page_width": 1280,
+      "corner_radius": 4,
+      "logo_width": 140
+    }
+  }
+}

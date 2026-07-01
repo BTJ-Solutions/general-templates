@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maas — restaurant aan de rivier, Rotterdam</title>
+<meta name="description" content="Maas is een restaurant aan de Maas in Rotterdam. Eén verrassingsmenu in zeven gangen, elke avond anders, met wat de dag en de markt brachten. Reserveer uw tafel.">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MAAS — fine dining, Rotterdam.
+   ARCHETYPE H: minimaal & gecentreerd. Veel witruimte, grote
+   didone-typografie, ingetogen verankerde secties op één as.
+   ============================================================ */
+:root{
+  --bg:#0e0d0b; --bg-2:#15130f; --bg-3:#1c1916; --bone:#efe9dd; --bone-2:#cbc4b4; --muted:#8a8275;
+  --gold:#c9a86a; --gold-2:#b08d4f; --line:rgba(239,233,221,.16); --line-soft:rgba(239,233,221,.09);
+  --didone:"Bodoni Moda",Didot,"Times New Roman",serif; --sans:"Jost",system-ui,sans-serif;
+  --maxw:760px; --gutter:clamp(1.3rem,5vw,3rem);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--bone);font-family:var(--sans);font-weight:300;font-size:1.05rem;line-height:1.8;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}::selection{background:var(--gold);color:var(--bg)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.didone{font-family:var(--didone)}
+.eyebrow{font-family:var(--sans);font-weight:400;font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);display:block}
+.skip{position:fixed;top:-100px;left:1rem;z-index:200;background:var(--gold);color:var(--bg);padding:.6rem 1rem;transition:top .25s}.skip:focus{top:1rem}
+.center{text-align:center}
+.rule{width:1px;height:clamp(40px,8vw,72px);background:var(--line);margin:clamp(1.6rem,4vw,2.6rem) auto}
+.diamond{display:block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin:clamp(1.4rem,4vw,2.4rem) auto}
+
+/* ---- minimale, gecentreerde top: alleen merk + ankers ---- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .5s,border-color .5s;border-bottom:1px solid transparent}
+.hdr.stuck{background:rgba(14,13,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line-soft)}
+.hdr .bar{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter);display:flex;flex-direction:column;align-items:center;gap:.5rem;padding-block:.85rem}
+.hdr.stuck .bar{padding-block:.6rem}
+.brand{font-family:var(--didone);font-size:clamp(1.2rem,3vw,1.5rem);letter-spacing:.32em;text-transform:uppercase}
+.nav{display:flex;align-items:center;justify-content:center;gap:clamp(1.2rem,4vw,2.4rem)}
+.nav a{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-2)}.nav a:hover{color:var(--gold)}
+.burger{display:none;position:fixed;top:.9rem;right:var(--gutter);z-index:60;border:1px solid var(--line);padding:.45rem .8rem;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(14,13,11,.6)}
+@media(max-width:680px){
+  .hdr .bar{flex-direction:row;justify-content:center}
+  .nav{position:fixed;inset:0;background:rgba(14,13,11,.97);flex-direction:column;justify-content:center;gap:1.8rem;opacity:0;pointer-events:none;transition:opacity .4s}
+  .nav.open{opacity:1;pointer-events:auto}
+  .nav a{font-size:.9rem}
+  .burger{display:inline-block}
+}
+
+/* ---- hero: gecentreerd, ingetogen, veel lucht ---- */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(7rem,16vw,11rem) var(--gutter) clamp(3rem,8vw,5rem)}
+.hero .eyebrow{margin-bottom:clamp(1.6rem,4vw,2.4rem)}
+.hero h1{font-family:var(--didone);font-weight:400;font-size:clamp(3.4rem,12vw,7.5rem);line-height:1;letter-spacing:.04em;text-transform:uppercase}
+.hero .tag{margin-top:1.6rem;font-style:italic;font-family:var(--didone);font-size:clamp(1.15rem,2.6vw,1.7rem);color:var(--bone-2)}
+.hero .resv{margin-top:clamp(2.4rem,5vw,3.4rem);display:inline-block;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;border:1px solid var(--gold);padding:.85rem 2rem;color:var(--gold);transition:background-color .35s,color .35s}
+.hero .resv:hover{background:var(--gold);color:var(--bg)}
+.hero .status{margin-top:1.6rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.hero .status[data-open=true]{color:var(--gold)}
+.scrollcue{margin-top:clamp(3rem,7vw,5rem);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+
+/* ---- secties: smal, gecentreerd, verankerd op één as ---- */
+.sec{padding-block:clamp(4.5rem,11vw,9rem)}
+.sec-h{text-align:center;margin-bottom:clamp(2.6rem,6vw,4.5rem)}
+.sec-h h2{font-family:var(--didone);font-weight:400;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:.02em;margin-top:1.2rem}
+.sec-h p{color:var(--bone-2);max-width:42ch;margin:1.4rem auto 0;font-style:italic;font-family:var(--didone);font-size:1.1rem}
+
+/* enkel, smal beeld als rustpunt — geen full-bleed */
+.plate{max-width:520px;margin:0 auto clamp(3rem,7vw,5rem)}
+.plate img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
+.plate figcaption{text-align:center;margin-top:1.3rem;font-family:var(--didone);font-style:italic;color:var(--muted);font-size:.92rem}
+
+/* menu — gecentreerde gangenlijst op de as */
+.courses{max-width:520px;margin:0 auto;text-align:center}
+.course{padding:1.6rem 0;border-bottom:1px solid var(--line-soft)}
+.course:last-child{border-bottom:0}
+.course .rom{font-family:var(--sans);font-size:.68rem;letter-spacing:.32em;color:var(--gold);display:block;margin-bottom:.6rem}
+.course h3{font-family:var(--didone);font-weight:400;font-size:clamp(1.4rem,3vw,2rem);font-style:italic}
+.course p{color:var(--muted);font-size:.92rem;margin-top:.45rem;letter-spacing:.02em}
+.menu-price{text-align:center;margin-top:clamp(3rem,6vw,4.5rem)}
+.menu-price .p{font-family:var(--didone);font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.menu-price .sub{color:var(--bone-2);font-style:italic;font-family:var(--didone);margin-top:.4rem}
+.menu-note{color:var(--muted);font-size:.86rem;margin-top:1.2rem;max-width:48ch;margin-inline:auto}
+
+/* avond / quote */
+.quote{text-align:center}
+.quote blockquote{font-family:var(--didone);font-weight:400;font-style:italic;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.3;max-width:22ch;margin:0 auto;letter-spacing:.01em}
+.quote .who{margin-top:2rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+/* zittingen — gecentreerd, ingetogen */
+.zit{max-width:480px;margin:0 auto;display:grid;gap:0}
+.zit .row{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-soft);font-size:.96rem}
+.zit .row .d{color:var(--bone)}.zit .row .t{color:var(--gold);letter-spacing:.06em}
+.zit .row.cl .t{color:var(--muted);font-style:italic}
+.coord{text-align:center;margin-top:clamp(2rem,5vw,3rem);color:var(--bone-2);font-size:.94rem;line-height:2}.coord a{border-bottom:1px solid var(--line)}.coord a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* reserveren — smal, gecentreerd formulier */
+.form{max-width:560px;margin:clamp(2.4rem,5vw,3.4rem) auto 0;border:1px solid var(--line);padding:clamp(1.8rem,4vw,2.8rem)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}@media(max-width:480px){.fr{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.2rem}.fld.full{grid-column:1/-1}
+.fld label{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.fld input,.fld select{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--bone);padding:.5rem 0;border-radius:0}
+.fld select option{background:var(--bg-2)}
+.fld input:focus,.fld select:focus{outline:none;border-bottom-color:var(--gold)}
+.fld.bad input,.fld.bad select{border-bottom-color:#c98}
+.fld .err{display:none;font-size:.74rem;color:#d9a;margin-top:.3rem}.fld.bad .err{display:block}
+.form button{margin-top:.5rem;width:100%;background:var(--gold);color:var(--bg);border:0;padding:1rem 1.8rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background-color .3s}
+.form button:hover{background:var(--gold-2)}
+.form .note{margin-top:1rem;font-size:.78rem;color:var(--muted);text-align:center}
+.form .ok{display:none;padding:1rem 0;text-align:center}.form.sent .fr,.form.sent button,.form.sent .note{display:none}.form.sent .ok{display:block}
+.form .ok h3{font-family:var(--didone);font-style:italic;font-size:1.6rem;margin-bottom:.4rem}
+
+.foot{padding-block:clamp(3rem,6vw,4.5rem);text-align:center;border-top:1px solid var(--line-soft)}
+.foot .brand{display:inline-block;margin-bottom:1.2rem}
+.foot p{color:var(--muted);font-size:.8rem;letter-spacing:.06em}
+@media (prefers-reduced-motion:no-preference){[data-r]{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}[data-r].in{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#menu">Naar het menu</a>
+<button class="burger" id="burger" aria-expanded="false">Menu</button>
+<header class="hdr" id="hdr"><div class="bar">
+  <a class="brand" href="#top">Maas</a>
+  <nav class="nav" id="nav"><a href="#menu">Het menu</a><a href="#avond">De avond</a><a href="#reserveren">Reserveren</a></nav>
+</div></header>
+
+<main>
+  <section class="hero" id="hero-sec">
+    <span class="eyebrow">Restaurant · aan de Maas · Rotterdam</span>
+    <h1>Maas</h1>
+    <p class="tag">Eén menu. Elke avond anders.</p>
+    <a class="resv" href="#reserveren">Reserveer een tafel</a>
+    <div class="status" id="open" data-open="true">Vanavond geopend</div>
+    <span class="scrollcue" aria-hidden="true">Scroll</span>
+  </section>
+
+  <section class="sec menu" id="menu"><div class="wrap">
+    <div class="sec-h" data-r><span class="eyebrow">Het menu</span><h2>Zeven gangen</h2><p>Wij koken met wat de dag en de markt brachten. Hieronder het menu van vanavond — morgen leest het anders.</p></div>
+    <figure class="plate" data-r>
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=72" alt="Zorgvuldig opgemaakt bord met seizoensgerecht" width="900" height="900" loading="lazy">
+      <figcaption>Het bord van vanavond, opgemaakt in de keuken.</figcaption>
+    </figure>
+    <div class="courses" data-r>
+      <div class="course"><span class="rom">Amuse</span><h3>Oester, appel &amp; dille</h3><p>met een schuim van mierikswortel</p></div>
+      <div class="course"><span class="rom">I</span><h3>Tartaar van rund</h3><p>gerookte mosterd, eidooier, brioche</p></div>
+      <div class="course"><span class="rom">II</span><h3>Coquille</h3><p>bloemkool, beurre noisette, kappertjes</p></div>
+      <div class="course"><span class="rom">III</span><h3>Tarbot van de Noordzee</h3><p>prei, mosselen, een saus van witte wijn</p></div>
+      <div class="course"><span class="rom">IV</span><h3>Hert uit de Veluwe</h3><p>knolselderij, gestoofde peer, jus van jeneverbes</p></div>
+      <div class="course"><span class="rom">V</span><h3>Kaas van de affineur</h3><p>met vijgen en walnotenbrood</p></div>
+      <div class="course"><span class="rom">VI</span><h3>Pre-dessert</h3><p>yoghurt, citroenverbena, honing</p></div>
+      <div class="course"><span class="rom">VII</span><h3>Chocolade &amp; olijfolie</h3><p>zeezout, gepofte boekweit</p></div>
+    </div>
+    <div class="menu-price" data-r>
+      <div class="p">Menu in zeven gangen — € 95</div>
+      <div class="sub">met wijnarrangement € 155</div>
+      <p class="menu-note">Een vegetarisch menu serveren we met plezier. Allergieën of wensen? Laat het ons weten bij de reservering, dan past de keuken het menu aan.</p>
+    </div>
+  </div></section>
+
+  <span class="diamond" aria-hidden="true"></span>
+
+  <section class="sec quote" id="avond"><div class="wrap" data-r>
+    <span class="eyebrow">De avond</span>
+    <div class="rule" aria-hidden="true"></div>
+    <blockquote>“Geen kaart, geen keuzestress. Alleen wat wij vanavond het mooiste vonden.”</blockquote>
+    <div class="who">Chef Sander Maas &amp; team</div>
+  </div></section>
+
+  <section class="sec" id="reserveren"><div class="wrap">
+    <div class="sec-h" data-r><span class="eyebrow">Reserveren</span><h2>Twee zittingen per avond</h2><p>We serveren één menu, in twee zittingen. Voor de vroege of de late tafel — laat het ons weten.</p></div>
+    <div class="zit" data-r>
+      <div class="row"><span class="d">Woensdag – zaterdag</span><span class="t">18:30 &amp; 21:00</span></div>
+      <div class="row"><span class="d">Dinsdag</span><span class="t">Chef's table (8 gasten)</span></div>
+      <div class="row cl"><span class="d">Zondag &amp; maandag</span><span class="t">gesloten</span></div>
+    </div>
+    <div class="coord" data-r>
+      Boompjeskade 12, 3011 XB Rotterdam<br>
+      <a href="tel:+31104120095">010 — 412 00 95</a> · <a href="mailto:tafel@restaurantmaas.nl">tafel@restaurantmaas.nl</a>
+    </div>
+    <form class="form" id="form" novalidate data-r>
+      <div class="fr">
+        <div class="fld"><label for="m-naam">Naam</label><input id="m-naam" type="text" required><span class="err">Vul uw naam in.</span></div>
+        <div class="fld"><label for="m-tel">Telefoon</label><input id="m-tel" type="tel" required><span class="err">Vul uw telefoonnummer in.</span></div>
+        <div class="fld"><label for="m-mail">E-mail</label><input id="m-mail" type="email" required><span class="err">Vul een geldig e-mailadres in.</span></div>
+        <div class="fld"><label for="m-pers">Gasten</label><select id="m-pers" required><option value="">Kies…</option><option>2 gasten</option><option>3 gasten</option><option>4 gasten</option><option>5 gasten</option><option>6 gasten</option></select><span class="err">Maak een keuze.</span></div>
+        <div class="fld"><label for="m-datum">Datum</label><input id="m-datum" type="date" required><span class="err">Kies een datum.</span></div>
+        <div class="fld"><label for="m-zit">Zitting</label><select id="m-zit" required><option value="">Kies…</option><option>18:30</option><option>21:00</option></select><span class="err">Kies een zitting.</span></div>
+        <div class="fld full"><label for="m-opm">Allergie of gelegenheid</label><input id="m-opm" type="text"></div>
+      </div>
+      <button type="submit">Reservering aanvragen</button>
+      <p class="note">U ontvangt binnen één werkdag een bevestiging per e-mail.</p>
+      <div class="ok" role="status"><h3>Tot ziens aan tafel.</h3><p style="color:var(--bone-2)">Uw aanvraag is binnen. We bevestigen uw tafel zo spoedig mogelijk.</p></div>
+    </form>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="#top">Maas</a>
+  <p>Boompjeskade 12, Rotterdam · 010 — 412 00 95 · &copy; <span id="jaar">2026</span></p>
+</div></footer>
+
+<script>
+(function(){
+  var doc=document,reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  function day(){try{var w=new Intl.DateTimeFormat('nl-NL',{weekday:'short',timeZone:'Europe/Amsterdam'}).format(new Date()).toLowerCase().slice(0,2);return {zo:0,ma:1,di:2,wo:3,do:4,vr:5,za:6}[w];}catch(e){return new Date().getDay();}}
+  var d=day(),op=doc.getElementById('open');
+  if(op){var isOpen=(d>=3&&d<=6)||d===2;op.setAttribute('data-open',isOpen);if(d>=3&&d<=6)op.textContent='Vanavond geopend · zittingen 18:30 & 21:00';else if(d===2)op.textContent="Vanavond: chef's table";else op.textContent='Vandaag gesloten · wo–za geopend';}
+  var jaar=doc.getElementById('jaar');if(jaar)jaar.textContent=new Date().getFullYear();
+  var dEl=doc.getElementById('m-datum');if(dEl){try{var t=new Date();dEl.min=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);}catch(e){}}
+  var hdr=doc.getElementById('hdr'),nav=doc.getElementById('nav'),bg=doc.getElementById('burger');
+  if(bg){bg.addEventListener('click',function(){var o=!nav.classList.contains('open');nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'Sluit':'Menu';});nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');bg.setAttribute('aria-expanded',false);bg.textContent='Menu';}});}
+  var tk=false;window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;hdr.classList.toggle('stuck',(window.pageYOffset||0)>40);});}},{passive:true});
+  if(!reduced&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1,rootMargin:'0px 0px -6% 0px'});doc.querySelectorAll('[data-r]').forEach(function(el){io.observe(el);});}
+  var form=doc.getElementById('form');if(form){function bad(i,o){var f=i.closest('.fld');if(f)f.classList.toggle('bad',o);}function val(i){var v=(i.value||'').trim(),ok=true;if(i.type==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);else if(i.hasAttribute('required'))ok=v.length>0;bad(i,!ok);return ok;}var ins=[].slice.call(form.querySelectorAll('input[required],select[required]'));ins.forEach(function(i){i.addEventListener('blur',function(){val(i);});});form.addEventListener('submit',function(e){e.preventDefault();var ok=true,f=null;ins.forEach(function(i){if(!val(i)){ok=false;if(!f)f=i;}});if(!ok){if(f)f.focus();return;}form.classList.add('sent');form.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});}
+})();
+</script>
+</body>
+</html>

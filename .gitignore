@@ -1,0 +1,8 @@
+node_modules/
+*.log
+
+# test-screenshots (verificatie-artefacten, geen onderdeel van de site)
+screenshot-*.png
+
+# full-page screenshot-artefacten (lokaal gegenereerd via _kit/shot.mjs, geen onderdeel van de site)
+screenshots/
